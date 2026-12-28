@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HYROX Coach">
-<title>HYROX AI Coach v8</title>
+<title>HYROX AI Coach v9</title>
 <style>:root{--bg:#0f172a;--card:#1e293b;--bdr:#334155;--txt:#f8fafc;--mut:#94a3b8;--acc:#eab308;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--blu:#38bdf8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:96px;touch-action:manipulation}
@@ -66,7 +66,7 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
 </head>
 <body>
 <header>
-  <div class="brand">HYROX AI COACH <span id="jsStat" style="font-size:11px;color:var(--mut)">v8</span></div>
+  <div class="brand">HYROX AI COACH <span id="jsStat" style="font-size:11px;color:var(--mut)">v9</span></div>
   <div class="badge" id="cdBadge">87d to 25 Mar 2027</div>
 </header>
 <div class="toast" id="toast">Saved!</div>
@@ -300,13 +300,13 @@ var DEF_STATE = {
 };
 
 function loadSt() {
-  try { var r = window.localStorage.getItem('hyrox_v8'); if (r) { var p = JSON.parse(r); if (p && p.nextWorkout) return p; } } catch (e) {}
+  try { var r = window.localStorage.getItem('hyrox_v9'); if (r) { var p = JSON.parse(r); if (p && p.nextWorkout) return p; } } catch (e) {}
   return JSON.parse(JSON.stringify(DEF_STATE));
 }
 var st = loadSt();
 var upB64 = null, upMime = null;
 
-function saveSt() { try { window.localStorage.setItem('hyrox_v8', JSON.stringify(st)); } catch (e) {} }
+function saveSt() { try { window.localStorage.setItem('hyrox_v9', JSON.stringify(st)); } catch (e) {} }
 function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(function(){ t.style.display = 'none'; }, 2200); }
 function goTab(tab) {
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
@@ -353,8 +353,7 @@ function parseGarminFile(e) {
       document.getElementById('logNotes').value = 'Garmin TCX: ' + mins + 'm' + (dist > 100 ? ', ' + km + ' km (' + pace + ')' : '') + (hr ? ', Avg HR ' + hr + ' bpm' : '');
       toast('Garmin TCX Parsed!');
     } else {
-      var lines = txt.split(/[
-]+/).filter(Boolean);
+      var lines = txt.split(NL).filter(function(x){ return x.trim().length > 0; });
       if (lines.length > 1) {
         document.getElementById('logNotes').value = 'Garmin CSV: ' + lines[1].slice(0, 120);
         toast('CSV Summary Imported!');
@@ -402,7 +401,7 @@ function calcRace() {
 }
 
 function render() {
-  var js = document.getElementById('jsStat'); js.textContent = 'v8 • Active'; js.style.color = '#22c55e';
+  var js = document.getElementById('jsStat'); js.textContent = 'v9 • Active'; js.style.color = '#22c55e';
   var d = daysLeft();
   document.getElementById('cdBadge').textContent = d + 'd to 25 Mar 2027';
   document.getElementById('phLbl').textContent = d <= 11 ? 'Phase 4: Taper' : (d <= 39 ? 'Phase 3: Race Prep' : (d <= 67 ? 'Phase 2: FTP & Load' : 'Phase 1: Base'));
@@ -568,7 +567,6 @@ function shareStr(txt) {
   else alert(txt);
 }
 
-// Attach all event listeners cleanly after DOM is ready
 function bindEvents() {
   ['today','log','race','history','settings'].forEach(function(t){
     document.getElementById('nav-' + t).addEventListener('click', function(){ goTab(t); });
@@ -624,11 +622,11 @@ function bindEvents() {
     saveSt(); render(); toast('Settings Saved!');
   });
   document.getElementById('btnRstAll').addEventListener('click', function(){
-    if (confirm('Reset all data?')) { try { window.localStorage.removeItem('hyrox_v8'); } catch(e){} st = JSON.parse(JSON.stringify(DEF_STATE)); saveSt(); render(); toast('Reset Complete'); }
+    if (confirm('Reset all data?')) { try { window.localStorage.removeItem('hyrox_v9'); } catch(e){} st = JSON.parse(JSON.stringify(DEF_STATE)); saveSt(); render(); toast('Reset Complete'); }
   });
   document.getElementById('btnExp').addEventListener('click', function(){
     var blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hyrox_coach_v8_backup.json'; a.click();
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hyrox_coach_v9_backup.json'; a.click();
     toast('Backup Downloaded');
   });
   document.getElementById('btnImp').addEventListener('click', function(){ document.getElementById('impFile').click(); });
