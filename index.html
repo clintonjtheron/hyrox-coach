@@ -6,93 +6,91 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HYROX Coach">
-<title>HYROX AI Prep Coach v6</title>
-<style>
-:root{--bg:#0f172a;--card:#1e293b;--bdr:#334155;--txt:#f8fafc;--mut:#94a3b8;--acc:#eab308;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--blu:#38bdf8}
+<link id="pwaIcon" rel="apple-touch-icon">
+<link id="pwaMan" rel="manifest">
+<title>HYROX AI Coach v7</title>
+<style>:root{--bg:#0f172a;--card:#1e293b;--bdr:#334155;--txt:#f8fafc;--mut:#94a3b8;--acc:#eab308;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--blu:#38bdf8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:105px;touch-action:manipulation}
-header{background:#111827;padding:16px 14px 12px;border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:50}
-.htop{display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;font-size:17px;color:var(--acc)}
-.badge{background:rgba(234,179,8,.15);border:1px solid rgba(234,179,8,.4);color:var(--acc);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:96px;touch-action:manipulation}
+header{background:#111827;padding:14px;border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:16px;color:var(--acc)}
+.badge{background:rgba(234,179,8,.15);border:1px solid rgba(234,179,8,.4);color:var(--acc);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px}
 .wrap{padding:12px;max-width:600px;margin:0 auto}
 .view{display:none}.view.active{display:block}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:12px}
-.ctitle{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
-.rwrap{display:flex;align-items:center;gap:14px}
-.ring{width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--pct)*1%),#334155 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.rinner{width:60px;height:60px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.rval{font-size:18px;font-weight:800;line-height:1}.rlbl{font-size:9px;color:var(--mut);text-transform:uppercase;margin-top:2px}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:11px}
+.ctitle{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700;margin:0 0 9px;display:flex;justify-content:space-between;align-items:center}
+.rwrap{display:flex;align-items:center;gap:12px}
+.ring{width:74px;height:74px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--pct)*1%),#334155 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rinner{width:56px;height:56px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rval{font-size:17px;font-weight:800;line-height:1}.rlbl{font-size:9px;color:var(--mut);text-transform:uppercase;margin-top:2px}
 .pillars{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.pil{background:rgba(15,23,42,.6);padding:7px;border-radius:9px}
-.pname{font-size:10px;color:var(--mut)}.pval{font-size:13px;font-weight:700;margin-top:2px}
-.banner{padding:9px 11px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.pil{background:rgba(15,23,42,.6);padding:6px 8px;border-radius:8px}
+.pname{font-size:10px;color:var(--mut)}.pval{font-size:12px;font-weight:700;margin-top:1px}
+.banner{padding:8px 10px;border-radius:9px;font-size:12px;font-weight:600;margin-bottom:11px;display:flex;align-items:center;gap:7px}
 .bg-g{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#86efac}
 .bg-a{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#fcd34d}
 .bg-r{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#fca5a5}
-.wtitle{font-size:17px;font-weight:800;margin:0 0 6px}
-.meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.wtitle{font-size:16px;font-weight:800;margin:0 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
 .tag{background:#0f172a;border:1px solid var(--bdr);padding:3px 7px;border-radius:6px;font-size:11px;font-weight:600;color:var(--blu)}
-.slist{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:#e2e8f0}
-.slist li{margin-bottom:5px}
-.chk-row{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:#cbd5e1;border-bottom:1px solid rgba(51,65,85,.5)}
+.slist{margin:0;padding-left:17px;font-size:13px;line-height:1.45;color:#e2e8f0}
+.slist li{margin-bottom:4px}
+.chk-row{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:12px;color:#cbd5e1;border-bottom:1px solid rgba(51,65,85,.5)}
 .chk-row:last-child{border-bottom:none}
-.chk-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);margin:0}
-.btn-row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
-button{font-family:inherit;font-size:13px;font-weight:700;border:none;border-radius:10px;padding:11px 13px;cursor:pointer;touch-action:manipulation}
+.chk-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--acc);margin:0}
+.btn-row{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+button{font-family:inherit;font-size:13px;font-weight:700;border:none;border-radius:9px;padding:10px 12px;cursor:pointer;touch-action:manipulation}
 button:active{opacity:.75}
 .btn-p{background:var(--acc);color:#0f172a;flex:1}
 .btn-s{background:#334155;color:var(--txt)}
 .btn-d{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
-.btn-sm{padding:7px 10px;font-size:12px;border-radius:8px}
-.timer-disp{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;color:var(--acc);margin:4px 0}
-.pbar{height:8px;background:#0f172a;border-radius:99px;overflow:hidden;margin:6px 0}
+.btn-sm{padding:6px 9px;font-size:11px;border-radius:7px}
+.timer-disp{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;color:var(--acc);margin:2px 0}
+.pbar{height:7px;background:#0f172a;border-radius:99px;overflow:hidden;margin:6px 0}
 .pfill{height:100%;background:var(--grn);transition:width .2s}
-label{display:block;font-size:11px;font-weight:700;color:var(--mut);margin:10px 0 5px;text-transform:uppercase}
-input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);color:var(--txt);border-radius:9px;padding:10px;font-size:15px;font-family:inherit}
-.rrow{display:flex;align-items:center;gap:10px}
-.rnum{font-size:16px;font-weight:800;min-width:44px;text-align:center}
-.ubox{border:2px dashed var(--bdr);border-radius:10px;padding:12px;text-align:center;background:rgba(15,23,42,.5)}
-.pimg{max-width:100%;max-height:150px;border-radius:8px;margin-top:8px;display:none}
-.hitem{border-bottom:1px solid var(--bdr);padding:10px 0}
+label{display:block;font-size:11px;font-weight:700;color:var(--mut);margin:9px 0 4px;text-transform:uppercase}
+input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);color:var(--txt);border-radius:8px;padding:9px;font-size:15px;font-family:inherit}
+.rrow{display:flex;align-items:center;gap:9px}
+.rnum{font-size:15px;font-weight:800;min-width:42px;text-align:center}
+.ubox{border:1px dashed var(--bdr);border-radius:9px;padding:10px;text-align:center;background:rgba(15,23,42,.5)}
+.pimg{max-width:100%;max-height:130px;border-radius:7px;margin-top:7px;display:none}
+.hitem{border-bottom:1px solid var(--bdr);padding:9px 0}
 .hitem:last-child{border-bottom:none}
 .htop2{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
-.hsub{font-size:11px;color:var(--mut);margin-top:3px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:1px solid var(--bdr);display:flex;justify-content:space-around;padding:7px 4px env(safe-area-inset-bottom,16px);z-index:999}
-.nbtn{background:transparent;color:var(--mut);padding:6px 8px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.hsub{font-size:11px;color:var(--mut);margin-top:2px}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12px}
+.sim-box{background:#0f172a;padding:8px;border-radius:8px;border:1px solid var(--bdr)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:1px solid var(--bdr);display:flex;justify-content:space-around;padding:6px 2px env(safe-area-inset-bottom,14px);z-index:999}
+.nbtn{background:transparent;color:var(--mut);padding:5px 4px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1}
 .nbtn.active{color:var(--acc)}
-.nicon{font-size:18px;pointer-events:none}.nbtn span{pointer-events:none}
-.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--grn);color:#0f172a;font-weight:700;font-size:12px;padding:8px 16px;border-radius:999px;display:none;z-index:9999}
-</style>
+.nicon{font-size:16px;pointer-events:none}.nbtn span{pointer-events:none}
+.toast{position:fixed;top:58px;left:50%;transform:translateX(-50%);background:var(--grn);color:#0f172a;font-weight:700;font-size:12px;padding:7px 14px;border-radius:999px;display:none;z-index:9999}</style>
 </head>
 <body>
 <header>
-  <div class="htop">
-    <div class="brand">HYROX AI COACH <span id="jsStat" style="font-size:11px;color:var(--mut)">v6</span></div>
-    <div class="badge" id="cdBadge">87 Days to 25 Mar 2027</div>
-  </div>
+  <div class="brand">HYROX AI COACH <span id="jsStat" style="font-size:11px;color:var(--mut)">v7</span></div>
+  <div class="badge" id="cdBadge">87d to 25 Mar 2027</div>
 </header>
 <div class="toast" id="toast">Saved!</div>
 
 <div class="wrap">
-  <!-- TAB 1: COACH DASHBOARD -->
+  <!-- TAB 1: COACH -->
   <div class="view active" id="view-today">
     <div class="card">
-      <div class="ctitle"><span>HYROX Readiness Index</span><span id="phLbl" style="color:var(--acc)">Phase 1: Base</span></div>
+      <div class="ctitle"><span>HYROX Readiness Index</span><span id="phLbl" style="color:var(--acc)">Phase 1</span></div>
       <div class="rwrap">
         <div class="ring" id="rRing" style="--pct:22"><div class="rinner"><div class="rval" id="rPct">22%</div><div class="rlbl">Ready</div></div></div>
         <div class="pillars">
           <div class="pil"><div class="pname">Run Durability</div><div class="pval" id="pRun" style="color:var(--blu)">20%</div></div>
           <div class="pil"><div class="pname">Station & Bike</div><div class="pval" id="pStn" style="color:var(--acc)">18%</div></div>
-          <div class="pil"><div class="pname">Hamstring Health</div><div class="pval" id="pHam" style="color:var(--grn)">85%</div></div>
+          <div class="pil"><div class="pname">Hamstring</div><div class="pval" id="pHam" style="color:var(--grn)">85%</div></div>
           <div class="pil"><div class="pname">Weight (101->94)</div><div class="pval" id="pWt">101.0 kg</div></div>
         </div>
       </div>
     </div>
 
-    <div id="hBanner" class="banner bg-g"><span>🟢</span><span id="hBannerTxt">Hamstring Green Light (1/10): Cleared for progression.</span></div>
+    <div id="hBanner" class="banner bg-g"><span>🟢</span><span id="hBannerTxt">Hamstring Green Light (1/10)</span></div>
 
-    <!-- MORNING TENDON CHECK-IN -->
     <div class="card">
       <div class="ctitle"><span>Morning Tendon Check-In (24h Test)</span><span id="mornVal" style="color:var(--grn)">1/10</span></div>
       <div class="rrow">
@@ -101,35 +99,31 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
       </div>
     </div>
 
-    <!-- RECOMMENDED WORKOUT + PRIMER CHECKLIST -->
     <div class="card">
       <div class="ctitle"><span>Next Workout</span><span id="wSrc" style="color:var(--blu)">Adaptive Engine</span></div>
-      <h2 class="wtitle" id="wTitle">W1 D1: Progressive Walk/Run + Lower Control</h2>
+      <h2 class="wtitle" id="wTitle">W1 D1: Progressive Walk/Run</h2>
       <div class="meta">
         <span class="tag" id="wSport">Run + Strength</span>
         <span class="tag" id="wDur">50 mins</span>
         <span class="tag" style="color:var(--grn)" id="wKcal">2,250 kcal | 185g P</span>
       </div>
       <ul class="slist" id="wSteps"></ul>
-
-      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bdr)">
-        <div class="ctitle" style="margin-bottom:4px"><span>8-Min Pre-Session Primer</span><button type="button" class="btn-s btn-sm" style="padding:3px 7px;font-size:10px" onclick="resetPrimer()">Reset</button></div>
-        <label class="chk-row"><input type="checkbox" id="chk1" onchange="savePrimer()"> 2x15 Short-Lever Glute Bridges (3s hold)</label>
-        <label class="chk-row"><input type="checkbox" id="chk2" onchange="savePrimer()"> 2x12 Side-Plank Clamshells / side</label>
-        <label class="chk-row"><input type="checkbox" id="chk3" onchange="savePrimer()"> 2x8 Slow Eccentric Slides / Curls (4s lower)</label>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--bdr)">
+        <div class="ctitle" style="margin-bottom:3px"><span>8-Min Primer</span><button type="button" class="btn-s btn-sm" style="padding:2px 6px;font-size:10px" onclick="resetPrimer()">Reset</button></div>
+        <label class="chk-row"><input type="checkbox" id="chk1" onchange="savePrimer()"> 2x15 Glute Bridges (3s hold)</label>
+        <label class="chk-row"><input type="checkbox" id="chk2" onchange="savePrimer()"> 2x12 Side-Plank Clamshells</label>
+        <label class="chk-row"><input type="checkbox" id="chk3" onchange="savePrimer()"> 2x8 Slow Eccentric Slides/Curls</label>
       </div>
-
       <div class="btn-row">
         <button type="button" class="btn-p" onclick="goTab('log')">Log This Session</button>
         <button type="button" class="btn-s" onclick="shareNext()">Share</button>
       </div>
     </div>
 
-    <!-- CIRCUIT & REST TIMER -->
     <div class="card">
-      <div class="ctitle"><span>HYROX Station & Rest Timer</span><span id="rndTxt" style="color:var(--acc)">Round 1</span></div>
+      <div class="ctitle"><span>Station & Rest Timer</span><span id="rndTxt" style="color:var(--acc)">Round 1</span></div>
       <div class="timer-disp" id="tmrDisp">00:35</div>
-      <div class="btn-row" style="justify-content:center;margin-top:6px">
+      <div class="btn-row" style="justify-content:center;margin-top:4px">
         <button type="button" class="btn-s btn-sm" onclick="setTimer(35)">35s Sled</button>
         <button type="button" class="btn-s btn-sm" onclick="setTimer(45)">45s Hold</button>
         <button type="button" class="btn-s btn-sm" onclick="setTimer(60)">60s Rest</button>
@@ -142,12 +136,11 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
       </div>
     </div>
 
-    <!-- DAILY CALORIE & PROTEIN TRACKER -->
     <div class="card">
-      <div class="ctitle"><span>Daily Nutrition Tracker</span><button type="button" class="btn-s btn-sm" style="padding:3px 7px;font-size:10px" onclick="resetMacros()">New Day</button></div>
+      <div class="ctitle"><span>Nutrition Tracker</span><button type="button" class="btn-s btn-sm" style="padding:2px 6px;font-size:10px" onclick="resetMacros()">New Day</button></div>
       <div style="display:flex;justify-content:space-between;font-size:12px">
-        <span>Protein: <strong id="proCur">0</strong> / <span id="proTgt">185</span>g</span>
-        <span>Calories: <strong id="calCur">0</strong> / <span id="calTgt">2250</span> kcal</span>
+        <span>Protein: <strong id="proCur">0</strong>/<span id="proTgt">185</span>g</span>
+        <span>Calories: <strong id="calCur">0</strong>/<span id="calTgt">2250</span> kcal</span>
       </div>
       <div class="pbar"><div class="pfill" id="proBar" style="width:0%"></div></div>
       <div class="btn-row">
@@ -157,11 +150,15 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
     </div>
   </div>
 
-  <!-- TAB 2: LOG / SCAN -->
+  <!-- TAB 2: LOG & GARMIN PARSER -->
   <div class="view" id="view-log">
     <div class="card">
-      <div class="ctitle">Log Workout & Garmin/Strava Scan</div>
-      <label>Upload Screenshot (Optional AI Scan)</label>
+      <div class="ctitle">Log Workout & Garmin Import</div>
+      <label>Direct Garmin File (.tcx / .csv) — Offline Auto-Fill</label>
+      <div class="ubox" style="margin-bottom:8px">
+        <input type="file" id="garFile" accept=".tcx,.csv,.xml" onchange="parseGarminFile(event)">
+      </div>
+      <label>Screenshot Scan (Optional Gemini Vision)</label>
       <div class="ubox">
         <input type="file" id="imgIn" accept="image/*" onchange="handleImg(event)">
         <img id="imgPrev" class="pimg" alt="Preview">
@@ -191,19 +188,51 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
         <input type="range" id="logRpe" min="1" max="10" value="6" oninput="updSliders()">
         <div class="rnum" id="rpeVal">6/10</div>
       </div>
-      <label>Notes (Pace, HR, Watts, Station Split)</label>
-      <textarea id="logNotes" rows="3" placeholder="e.g., 38m, avg pace 8:10/km, HR 122 bpm..."></textarea>
+      <label>Notes (Pace, HR, Watts)</label>
+      <textarea id="logNotes" rows="3" placeholder="Auto-filled from .tcx/.csv or type notes..."></textarea>
       <div class="btn-row">
         <button type="button" class="btn-p" id="saveBtn" onclick="submitLog()">Save & Generate Next Workout</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 3: HISTORY & WEIGHT TREND -->
+  <!-- TAB 3: RACE SIMULATOR -->
+  <div class="view" id="view-race">
+    <div class="card">
+      <div class="ctitle"><span>HYROX Race-Day Finish Predictor</span><span style="color:var(--acc)">Men Open</span></div>
+      <div style="text-align:center;padding:8px 0">
+        <div style="font-size:11px;color:var(--mut);text-transform:uppercase">Projected Finish Time</div>
+        <div id="raceTotal" style="font-size:34px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums">01:32:00</div>
+        <div id="raceSplitSub" style="font-size:12px;color:var(--blu)">8km Run: 48:00 | Stations + Roxzone: 44:00</div>
+      </div>
+      <label>Target 1km Run Pace (Minutes : Seconds)</label>
+      <div class="rrow">
+        <input type="range" id="simPace" min="270" max="480" step="5" value="360" oninput="calcRace()">
+        <div class="rnum" id="simPaceTxt" style="min-width:62px">6:00/km</div>
+      </div>
+      <label>Station Pacing Tier (Finishing Strong vs Aggressive)</label>
+      <select id="simTier" onchange="calcRace()">
+        <option value="conservative">Conservative / Finish Strong (~44m stations)</option>
+        <option value="steady" selected>Steady Paced (~38m stations)</option>
+        <option value="fast">Strong Aerobic (~32m stations)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">Hamstring-Safe Race Execution Plan</div>
+      <div class="sim-grid" id="simPlan"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: HISTORY & LOAD GUARDRAIL -->
   <div class="view" id="view-history">
     <div class="card">
-      <div class="ctitle"><span>Weight Loss Trajectory</span><span id="wtDelta" style="color:var(--grn)">0.0 kg lost</span></div>
-      <div id="wtChart" style="display:flex;align-items:flex-end;gap:6px;height:70px;padding-top:10px"></div>
+      <div class="ctitle"><span>Weekly Volume & Tendon Load Guardrail</span><span id="loadFlag" style="color:var(--grn)">Safe Ramp</span></div>
+      <div id="volInfo" style="font-size:12px;color:#cbd5e1;line-height:1.5"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span>Weight Trend (101 -> 94 kg)</span><span id="wtDelta" style="color:var(--grn)">0.0 kg lost</span></div>
+      <div id="wtChart" style="display:flex;align-items:flex-end;gap:5px;height:65px;padding-top:8px"></div>
     </div>
     <div class="card">
       <div class="ctitle"><span>Completed Sessions</span><span id="totCnt">0 Logged</span></div>
@@ -214,17 +243,16 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
     </div>
   </div>
 
-  <!-- TAB 4: AI SETUP, ZONES & BACKUP -->
+  <!-- TAB 5: SETTINGS & BACKUP -->
   <div class="view" id="view-settings">
     <div class="card">
-      <div class="ctitle">Live Tacx Power Zones (From FTP)</div>
-      <div id="ftpZones" style="font-size:13px;line-height:1.6;color:#e2e8f0"></div>
+      <div class="ctitle">Live Tacx Power Zones</div>
+      <div id="ftpZones" style="font-size:12px;line-height:1.6;color:#e2e8f0"></div>
     </div>
-
     <div class="card">
-      <div class="ctitle">Gemini AI & Profile Settings</div>
+      <div class="ctitle">Gemini AI & Targets (Stored Locally Only)</div>
       <label>Gemini API Key (Google AI Studio)</label>
-      <input type="password" id="apiIn" placeholder="AIzaSy...">
+      <input type="password" id="apiIn" autocomplete="off" placeholder="AIzaSy...">
       <label>Current Tacx FTP (Watts)</label>
       <input type="number" id="ftpIn" value="175">
       <label>Target Race Weight (kg)</label>
@@ -234,10 +262,8 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
         <button type="button" class="btn-d" onclick="resetAll()">Reset</button>
       </div>
     </div>
-
     <div class="card">
-      <div class="ctitle">Backup & Restore Data</div>
-      <p style="font-size:12px;color:var(--mut);margin-top:0">Export your logs and settings to iPhone Files anytime so you never lose progress.</p>
+      <div class="ctitle">JSON Backup & Restore</div>
       <div class="btn-row">
         <button type="button" class="btn-s" style="flex:1" onclick="exportBackup()">Export Backup</button>
         <button type="button" class="btn-s" style="flex:1" onclick="document.getElementById('impFile').click()">Restore Backup</button>
@@ -249,12 +275,24 @@ input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);
 
 <nav class="nav">
   <button type="button" class="nbtn active" id="nav-today" onclick="goTab('today')"><span class="nicon">⚡</span><span>Coach</span></button>
-  <button type="button" class="nbtn" id="nav-log" onclick="goTab('log')"><span class="nicon">➕</span><span>Log / Scan</span></button>
+  <button type="button" class="nbtn" id="nav-log" onclick="goTab('log')"><span class="nicon">➕</span><span>Log</span></button>
+  <button type="button" class="nbtn" id="nav-race" onclick="goTab('race')"><span class="nicon">🏁</span><span>Race Sim</span></button>
   <button type="button" class="nbtn" id="nav-history" onclick="goTab('history')"><span class="nicon">📊</span><span>History</span></button>
-  <button type="button" class="nbtn" id="nav-settings" onclick="goTab('settings')"><span class="nicon">⚙️</span><span>AI Setup</span></button>
+  <button type="button" class="nbtn" id="nav-settings" onclick="goTab('settings')"><span class="nicon">⚙️</span><span>Setup</span></button>
 </nav>
 
 <script>
+// PWA Offline Icon & Manifest Setup
+(function(){
+  try {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180"><rect width="180" height="180" rx="36" fill="#0f172a"/><text x="90" y="106" font-family="sans-serif" font-weight="900" font-size="68" fill="#eab308" text-anchor="middle">HX</text></svg>';
+    var iconUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    document.getElementById('pwaIcon').href = iconUrl;
+    var man = { name: 'HYROX AI Coach', short_name: 'HYROX Coach', start_url: '.', display: 'standalone', background_color: '#0f172a', theme_color: '#111827', icons: [{ src: iconUrl, sizes: '180x180', type: 'image/svg+xml' }] };
+    document.getElementById('pwaMan').href = 'data:application/manifest+json;utf8,' + encodeURIComponent(JSON.stringify(man));
+  } catch(e){}
+})();
+
 var RACE_DATE = new Date('2027-03-25T08:00:00');
 var START_WT = 101.0;
 var NL = String.fromCharCode(10);
@@ -275,16 +313,13 @@ var DEF_STATE = {
 };
 
 function loadSt() {
-  try {
-    var r = window.localStorage.getItem('hyrox_v6');
-    if (r) { var p = JSON.parse(r); if (p && p.nextWorkout) return p; }
-  } catch (e) {}
+  try { var r = window.localStorage.getItem('hyrox_v7'); if (r) { var p = JSON.parse(r); if (p && p.nextWorkout) return p; } } catch (e) {}
   return JSON.parse(JSON.stringify(DEF_STATE));
 }
 var st = loadSt();
 var upB64 = null, upMime = null;
 
-function saveSt() { try { window.localStorage.setItem('hyrox_v6', JSON.stringify(st)); } catch (e) {} }
+function saveSt() { try { window.localStorage.setItem('hyrox_v7', JSON.stringify(st)); } catch (e) {} }
 function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(function(){ t.style.display = 'none'; }, 2200); }
 function goTab(tab) {
   document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
@@ -295,7 +330,7 @@ function goTab(tab) {
 }
 function daysLeft() { return Math.max(0, Math.ceil((RACE_DATE - new Date()) / 86400000)); }
 
-// Timer logic
+// Timer
 var tmrSec = 35, tmrBase = 35, tmrInt = null, rnd = 1;
 function fmtTmr(s) { var m = Math.floor(s/60), sc = s%60; return (m<10?'0':'')+m+':'+(sc<10?'0':'')+sc; }
 function setTimer(s) { clearInterval(tmrInt); tmrInt = null; tmrBase = s; tmrSec = s; document.getElementById('tmrDisp').textContent = fmtTmr(s); document.getElementById('tmrBtn').textContent = 'Start'; }
@@ -306,12 +341,7 @@ function toggleTimer() {
   document.getElementById('tmrBtn').textContent = 'Pause';
   tmrInt = setInterval(function() {
     tmrSec--;
-    if (tmrSec <= 0) {
-      clearInterval(tmrInt); tmrInt = null; tmrSec = 0;
-      document.getElementById('tmrBtn').textContent = 'Done';
-      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-      toast('Interval Complete!');
-    }
+    if (tmrSec <= 0) { clearInterval(tmrInt); tmrInt = null; tmrSec = 0; document.getElementById('tmrBtn').textContent = 'Done'; if (navigator.vibrate) navigator.vibrate([200,100,200]); toast('Interval Complete!'); }
     document.getElementById('tmrDisp').textContent = fmtTmr(tmrSec);
   }, 1000);
 }
@@ -325,12 +355,8 @@ function resetMacros() { st.pro = 0; st.kcal = 0; saveSt(); render(); toast('Dai
 function logMorningTendon() {
   var v = parseInt(document.getElementById('mornSlider').value, 10);
   st.lastHamstring = v;
-  if (v >= 3) {
-    st.nextWorkout = ruleNext({ hamstring: v });
-    toast('Swapped to Zone 2 Tacx Spin to protect tendon');
-  } else {
-    toast('Morning check-in saved (' + v + '/10)');
-  }
+  if (v >= 3) { st.nextWorkout = ruleNext({ hamstring: v }); toast('Swapped to Zone 2 Tacx Spin'); }
+  else { toast('Morning check-in saved (' + v + '/10)'); }
   saveSt(); render();
 }
 
@@ -343,21 +369,80 @@ function updSliders() {
   document.getElementById('rpeVal').textContent = r + '/10';
 }
 
+// Direct Garmin TCX/CSV Offline Parser
+function parseGarminFile(e) {
+  var f = e.target.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(ev) {
+    var txt = ev.target.result || '';
+    if (f.name.toLowerCase().indexOf('.tcx') !== -1) {
+      var doc = new DOMParser().parseFromString(txt, 'text/xml');
+      var tNodes = doc.getElementsByTagName('TotalTimeSeconds');
+      var dNodes = doc.getElementsByTagName('DistanceMeters');
+      var hrNodes = doc.getElementsByTagName('AverageHeartRateBpm');
+      var sec = 0, dist = 0;
+      for (var i = 0; i < tNodes.length; i++) sec += parseFloat(tNodes[i].textContent) || 0;
+      for (var j = 0; j < dNodes.length; j++) dist += parseFloat(dNodes[j].textContent) || 0;
+      var mins = Math.max(1, Math.round(sec / 60));
+      var km = (dist / 1000).toFixed(2);
+      var hr = hrNodes.length ? hrNodes[0].textContent.trim() : '';
+      var pace = dist > 100 ? fmtTmr(Math.round(sec / (dist / 1000))) + '/km' : '';
+      document.getElementById('logDur').value = mins;
+      document.getElementById('logNotes').value = 'Garmin TCX: ' + mins + 'm' + (dist > 100 ? ', ' + km + ' km (' + pace + ')' : '') + (hr ? ', Avg HR ' + hr + ' bpm' : '');
+      toast('Garmin TCX Parsed!');
+    } else {
+      var lines = txt.split(/?
+/).filter(Boolean);
+      if (lines.length > 1) {
+        document.getElementById('logNotes').value = 'Garmin CSV: ' + lines[1].slice(0, 120);
+        toast('CSV Summary Imported!');
+      }
+    }
+  };
+  rd.readAsText(f);
+}
+
 function handleImg(e) {
   var f = e.target.files[0]; if (!f) return;
   upMime = f.type || 'image/jpeg';
   var rd = new FileReader();
-  rd.onload = function(ev) {
-    upB64 = ev.target.result.split(',')[1];
-    var im = document.getElementById('imgPrev'); im.src = ev.target.result; im.style.display = 'block';
-  };
+  rd.onload = function(ev) { upB64 = ev.target.result.split(',')[1]; var im = document.getElementById('imgPrev'); im.src = ev.target.result; im.style.display = 'block'; };
   rd.readAsDataURL(f);
 }
 
+// Race Simulator
+function calcRace() {
+  var pSec = parseInt(document.getElementById('simPace').value, 10) || 360;
+  var tier = document.getElementById('simTier').value;
+  document.getElementById('simPaceTxt').textContent = fmtTmr(pSec) + '/km';
+  var runTot = pSec * 8;
+  var stnTot = tier === 'conservative' ? 2640 : (tier === 'steady' ? 2280 : 1920);
+  var tot = runTot + stnTot;
+  var h = Math.floor(tot / 3600), m = Math.floor((tot % 3600) / 60), s = tot % 60;
+  document.getElementById('raceTotal').textContent = (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  document.getElementById('raceSplitSub').textContent = '8km Run: ' + fmtTmr(runTot) + ' | Stations+Rox: ' + fmtTmr(stnTot);
+
+  var boxes = [
+    ['Runs 1-3 Pacing', fmtTmr(pSec + 12) + '/km (Hold back early)'],
+    ['Runs 4-8 Pacing', fmtTmr(pSec - 5) + '/km (Negative split)'],
+    ['Sled Push (50m)', '45 deg torso, short choppy steps'],
+    ['Burpee Broad Jumps', 'Step-up style, steady rhythm'],
+    ['Sandbag Lunges', 'Upright torso, controlled knee touch'],
+    ['100 Wall Balls', 'Sets of 20-20-20-20-20 (5s rest)']
+  ];
+  var sp = document.getElementById('simPlan'); sp.innerHTML = '';
+  boxes.forEach(function(b){
+    var d = document.createElement('div'); d.className = 'sim-box';
+    var t1 = document.createElement('strong'); t1.style.color = 'var(--acc)'; t1.textContent = b[0];
+    var t2 = document.createElement('div'); t2.style.color = '#cbd5e1'; t2.style.marginTop = '2px'; t2.textContent = b[1];
+    d.appendChild(t1); d.appendChild(t2); sp.appendChild(d);
+  });
+}
+
 function render() {
-  var js = document.getElementById('jsStat'); js.textContent = 'v6 • Active'; js.style.color = '#22c55e';
+  var js = document.getElementById('jsStat'); js.textContent = 'v7 • Active'; js.style.color = '#22c55e';
   var d = daysLeft();
-  document.getElementById('cdBadge').textContent = d + ' Days to 25 Mar 2027';
+  document.getElementById('cdBadge').textContent = d + 'd to 25 Mar 2027';
   document.getElementById('phLbl').textContent = d <= 11 ? 'Phase 4: Taper' : (d <= 39 ? 'Phase 3: Race Prep' : (d <= 67 ? 'Phase 2: FTP & Load' : 'Phase 1: Base'));
 
   var rCnt = st.logs.filter(function(l){ var t=l.type.toLowerCase(); return t.indexOf('run')!==-1||t.indexOf('circuit')!==-1; }).length;
@@ -405,35 +490,61 @@ function render() {
   document.getElementById('proBar').style.width = Math.min(100, Math.round((st.pro / pTgt) * 100)) + '%';
 
   var ftp = st.ftp || 175;
-  document.getElementById('ftpZones').innerHTML =
-    '• <strong>Zone 2 Aerobic Spin (65-77%):</strong> ' + Math.round(ftp*0.65) + ' - ' + Math.round(ftp*0.77) + ' W (85-95 RPM)<br>' +
-    '• <strong>N2F Recovery / Tempo (82%):</strong> ~' + Math.round(ftp*0.82) + ' W<br>' +
-    '• <strong>N2F D2 Erg Intervals (113%):</strong> ~' + Math.round(ftp*1.13) + ' W<br>' +
-    '• <strong>N2F D1 Bursts (120%):</strong> ~' + Math.round(ftp*1.20) + ' W';
+  var fz = document.getElementById('ftpZones'); fz.textContent = '';
+  [
+    'Zone 2 Aerobic Spin (65-77%): ' + Math.round(ftp*0.65) + '-' + Math.round(ftp*0.77) + ' W (85-95 RPM)',
+    'N2F Recovery / Tempo (82%): ~' + Math.round(ftp*0.82) + ' W',
+    'N2F D2 Erg Intervals (113%): ~' + Math.round(ftp*1.13) + ' W',
+    'N2F D1 Bursts (120%): ~' + Math.round(ftp*1.20) + ' W'
+  ].forEach(function(line){ var dv = document.createElement('div'); dv.textContent = '• ' + line; fz.appendChild(dv); });
 
   document.getElementById('apiIn').value = st.apiKey || '';
   document.getElementById('ftpIn').value = ftp;
   document.getElementById('twtIn').value = st.targetWeight || 94.0;
   document.getElementById('logWt').value = Number(st.currentWeight).toFixed(1);
 
+  // Acute Volume Guardrail (last 7 logged vs prior 7)
+  var rec7 = st.logs.slice(-7), prev7 = st.logs.slice(-14, -7);
+  var rMin = rec7.reduce(function(a,b){ return a + (b.type.toLowerCase().indexOf('run')!==-1 ? b.duration : 0); }, 0);
+  var pMin = prev7.reduce(function(a,b){ return a + (b.type.toLowerCase().indexOf('run')!==-1 ? b.duration : 0); }, 0);
+  var totMin = rec7.reduce(function(a,b){ return a + b.duration; }, 0);
+  var spike = pMin > 0 && rMin > pMin * 1.2;
+  document.getElementById('loadFlag').textContent = spike ? 'Ramp >20% Caution' : 'Safe Ramp';
+  document.getElementById('loadFlag').style.color = spike ? 'var(--amb)' : 'var(--grn)';
+  document.getElementById('volInfo').textContent = 'Last 7 Sessions: ' + totMin + ' total mins (' + rMin + ' mins running). ' + (spike ? 'Running volume jumped >20% — keep next session easy.' : 'Tendon load progression is within safe limits.');
+
+  // XSS-safe Weight Bars
   var lost = (START_WT - st.currentWeight).toFixed(1);
-  document.getElementById('wtDelta').textContent = (lost >= 0 ? lost + ' kg lost' : '+' + Math.abs(lost) + ' kg');
+  document.getElementById('wtDelta').textContent = lost >= 0 ? lost + ' kg lost' : '+' + Math.abs(lost) + ' kg';
   var wts = [START_WT].concat(st.logs.slice(-7).map(function(l){ return Number(l.weight); }));
   var minW = Math.min.apply(null, wts) - 1, maxW = Math.max.apply(null, wts) + 0.5;
-  document.getElementById('wtChart').innerHTML = wts.map(function(w){
-    var h = Math.max(15, Math.round(((w - minW) / Math.max(1, maxW - minW)) * 55));
-    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center"><span style="font-size:9px;color:var(--mut);margin-bottom:2px">' + w.toFixed(1) + '</span><div style="width:100%;height:' + h + 'px;background:var(--blu);border-radius:4px"></div></div>';
-  }).join('');
+  var wc = document.getElementById('wtChart'); wc.innerHTML = '';
+  wts.forEach(function(w){
+    var col = document.createElement('div'); col.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center';
+    var lbl = document.createElement('span'); lbl.style.cssText = 'font-size:9px;color:var(--mut);margin-bottom:2px'; lbl.textContent = w.toFixed(1);
+    var bar = document.createElement('div'); bar.style.cssText = 'width:100%;background:var(--blu);border-radius:4px;height:' + Math.max(14, Math.round(((w - minW) / Math.max(1, maxW - minW)) * 50)) + 'px';
+    col.appendChild(lbl); col.appendChild(bar); wc.appendChild(col);
+  });
 
+  // XSS-safe History List
   document.getElementById('totCnt').textContent = st.logs.length + ' Logged';
-  var hl = document.getElementById('hList');
+  var hl = document.getElementById('hList'); hl.innerHTML = '';
   if (!st.logs.length) {
-    hl.innerHTML = '<div style="color:var(--mut);font-size:13px;padding:8px 0">No sessions logged yet.</div>';
+    var em = document.createElement('div'); em.style.cssText = 'color:var(--mut);font-size:13px;padding:6px 0'; em.textContent = 'No sessions logged yet.'; hl.appendChild(em);
   } else {
-    hl.innerHTML = st.logs.slice().reverse().map(function(it){
-      return '<div class="hitem"><div class="htop2"><span>' + it.type + ' (' + it.duration + 'm)</span><span style="color:' + (it.hamstring<=2?'var(--grn)':'var(--amb)') + '">Ham: ' + it.hamstring + '/10</span></div><div class="hsub">' + it.date + ' • RPE ' + it.rpe + '/10 • ' + it.weight + ' kg</div>' + (it.notes ? '<div style="font-size:12px;color:#cbd5e1;margin-top:3px">' + it.notes + '</div>' : '') + '</div>';
-    }).join('');
+    st.logs.slice().reverse().forEach(function(it){
+      var box = document.createElement('div'); box.className = 'hitem';
+      var top = document.createElement('div'); top.className = 'htop2';
+      var sp1 = document.createElement('span'); sp1.textContent = it.type + ' (' + it.duration + 'm)';
+      var sp2 = document.createElement('span'); sp2.style.color = it.hamstring <= 2 ? 'var(--grn)' : 'var(--amb)'; sp2.textContent = 'Ham: ' + it.hamstring + '/10';
+      top.appendChild(sp1); top.appendChild(sp2); box.appendChild(top);
+      var sub = document.createElement('div'); sub.className = 'hsub'; sub.textContent = it.date + ' • RPE ' + it.rpe + '/10 • ' + it.weight + ' kg';
+      box.appendChild(sub);
+      if (it.notes) { var nt = document.createElement('div'); nt.style.cssText = 'font-size:12px;color:#cbd5e1;margin-top:3px'; nt.textContent = it.notes; box.appendChild(nt); }
+      hl.appendChild(box);
+    });
   }
+  calcRace();
 }
 
 function ruleNext(last) {
@@ -452,8 +563,8 @@ function fetchAI(last) {
   var p = 'HYROX coach for 49yo male (180cm, ' + st.currentWeight + 'kg, goal ' + st.targetWeight + 'kg), race 25 Mar 2027 (' + daysLeft() + 'd left). Equip: 2x20kg & 2x12kg DBs, 8kg KB, 10kg wall ball, bands, box, treadmill, Tacx (FTP ' + st.ftp + 'W). High hamstring recovery: if hamstring>=3/10 swap running for Zone 2 Tacx. Completed: ' + last.type + ', ' + last.duration + 'm, Ham ' + last.hamstring + '/10, RPE ' + last.rpe + '/10, Notes: "' + last.notes + '". Return ONLY valid JSON: {"title":"str","sport":"str","duration":"str","kcal":"str","isRunDay":true,"steps":["s1","s2","s3"]}';
   var parts = [{ text: p }];
   if (upB64) parts.push({ inline_data: { mime_type: upMime, data: upB64 } });
-  return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(st.apiKey), {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: parts }] })
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': st.apiKey }, body: JSON.stringify({ contents: [{ parts: parts }] })
   }).then(function(r){ if(!r.ok) throw new Error(); return r.json(); }).then(function(d){
     var j = JSON.parse(d.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
     j.source = upB64 ? 'Gemini Vision AI' : 'Gemini AI Coach';
@@ -470,12 +581,12 @@ function submitLog() {
     weight: parseFloat(document.getElementById('logWt').value) || st.currentWeight,
     hamstring: parseInt(document.getElementById('logHam').value, 10),
     rpe: parseInt(document.getElementById('logRpe').value, 10),
-    notes: document.getElementById('logNotes').value.trim()
+    notes: document.getElementById('logNotes').value.trim().slice(0, 300)
   };
   st.logs.push(entry); st.currentWeight = entry.weight; st.lastHamstring = entry.hamstring;
   btn.textContent = st.apiKey ? 'Analyzing with AI...' : 'Updating...';
   function done() {
-    upB64 = null; document.getElementById('imgPrev').style.display = 'none'; document.getElementById('imgIn').value = ''; document.getElementById('logNotes').value = '';
+    upB64 = null; document.getElementById('imgPrev').style.display = 'none'; document.getElementById('imgIn').value = ''; document.getElementById('garFile').value = ''; document.getElementById('logNotes').value = '';
     btn.textContent = 'Save & Generate Next Workout'; saveSt(); render(); goTab('today'); toast('Workout Logged!');
   }
   if (st.apiKey) { fetchAI(entry).then(function(res){ st.nextWorkout = res; done(); }).catch(function(){ st.nextWorkout = ruleNext(entry); done(); }); }
@@ -488,11 +599,11 @@ function saveCfg() {
   st.targetWeight = parseFloat(document.getElementById('twtIn').value) || 94.0;
   saveSt(); render(); toast('Settings Saved!');
 }
-function resetAll() { if (confirm('Reset all data?')) { try { window.localStorage.removeItem('hyrox_v6'); } catch(e){} st = JSON.parse(JSON.stringify(DEF_STATE)); saveSt(); render(); toast('Reset Complete'); } }
+function resetAll() { if (confirm('Reset all data?')) { try { window.localStorage.removeItem('hyrox_v7'); } catch(e){} st = JSON.parse(JSON.stringify(DEF_STATE)); saveSt(); render(); toast('Reset Complete'); } }
 
 function exportBackup() {
   var blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
-  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hyrox_coach_backup.json'; a.click();
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hyrox_coach_v7_backup.json'; a.click();
   toast('Backup Downloaded');
 }
 function importBackup(e) {
