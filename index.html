@@ -180,11 +180,7 @@
     gap: 8px;
     margin-top: 14px;
   }
-  .action-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
+  button {
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -196,7 +192,7 @@
     user-select: none;
     -webkit-user-select: none;
   }
-  .action-btn:active { opacity: 0.75; }
+  button:active { opacity: 0.75; }
   .btn-primary {
     background: var(--accent);
     color: #0f172a;
@@ -284,7 +280,6 @@
     z-index: 9999;
   }
   .nav-btn {
-    text-decoration: none;
     background: transparent;
     color: var(--muted);
     padding: 8px 10px;
@@ -323,7 +318,7 @@
 
 <header>
   <div class="header-top">
-    <div class="brand">HYROX AI COACH <span style="font-size:11px;color:var(--muted);">v4</span></div>
+    <div class="brand">HYROX AI COACH <span id="jsStatus" style="font-size:11px;color:var(--muted);">v5</span></div>
     <div class="countdown-badge" id="countdownBadge">87 Days to 25 Mar 2027</div>
   </div>
 </header>
@@ -393,8 +388,8 @@
         <strong>8-Min Mandatory Primer:</strong> 2x15 Short-Lever Glute Bridges • 2x12 Side-Plank Clamshells • 2x8 Slow Eccentric Hamstring Slides/Curls (4s lower).
       </div>
       <div class="btn-row">
-        <a href="#log" class="action-btn btn-primary" onclick="return goTab('log');">Log This Session</a>
-        <a href="#share" class="action-btn btn-secondary" onclick="shareNextWorkout(); return false;">Share</a>
+        <button type="button" class="btn-primary" onclick="goTab('log')">Log This Session</button>
+        <button type="button" class="btn-secondary" onclick="shareNextWorkout()">Share</button>
       </div>
     </div>
   </div>
@@ -451,7 +446,7 @@
       <textarea id="logNotes" rows="3" placeholder="e.g., 38 mins, avg pace 8:10/km, avg HR 122 bpm, hamstring warmed up nicely..."></textarea>
 
       <div class="btn-row">
-        <a href="#save" class="action-btn btn-primary" id="saveLogBtn" onclick="submitWorkoutLog(); return false;">Save & Generate Next Workout</a>
+        <button type="button" class="btn-primary" id="saveLogBtn" onclick="submitWorkoutLog()">Save & Generate Next Workout</button>
       </div>
     </div>
   </div>
@@ -467,7 +462,7 @@
         <div style="color:var(--muted); font-size:13px; padding:10px 0;">No sessions logged yet. Tap "Log / Scan" below after your first workout.</div>
       </div>
       <div class="btn-row">
-        <a href="#report" class="action-btn btn-secondary" style="flex:1;" onclick="shareFullReport(); return false;">Share Progress Report</a>
+        <button type="button" class="btn-secondary" style="flex:1;" onclick="shareFullReport()">Share Progress Report</button>
       </div>
     </div>
   </div>
@@ -489,8 +484,8 @@
       <input type="number" id="targetWeightInput" step="0.5" value="94.0">
 
       <div class="btn-row">
-        <a href="#savesettings" class="action-btn btn-primary" onclick="saveSettings(); return false;">Save Settings</a>
-        <a href="#reset" class="action-btn btn-danger" onclick="resetAllData(); return false;">Reset Data</a>
+        <button type="button" class="btn-primary" onclick="saveSettings()">Save Settings</button>
+        <button type="button" class="btn-danger" onclick="resetAllData()">Reset Data</button>
       </div>
     </div>
 
@@ -508,27 +503,28 @@
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="nav-bar">
-  <a href="#today" class="nav-btn active" id="nav-today" onclick="return goTab('today');">
+  <button type="button" class="nav-btn active" id="nav-today" onclick="goTab('today')">
     <span class="nav-icon">⚡</span>
     <span>Coach</span>
-  </a>
-  <a href="#log" class="nav-btn" id="nav-log" onclick="return goTab('log');">
+  </button>
+  <button type="button" class="nav-btn" id="nav-log" onclick="goTab('log')">
     <span class="nav-icon">➕</span>
     <span>Log / Scan</span>
-  </a>
-  <a href="#history" class="nav-btn" id="nav-history" onclick="return goTab('history');">
+  </button>
+  <button type="button" class="nav-btn" id="nav-history" onclick="goTab('history')">
     <span class="nav-icon">📊</span>
     <span>History</span>
-  </a>
-  <a href="#settings" class="nav-btn" id="nav-settings" onclick="return goTab('settings');">
+  </button>
+  <button type="button" class="nav-btn" id="nav-settings" onclick="goTab('settings')">
     <span class="nav-icon">⚙️</span>
     <span>AI Setup</span>
-  </a>
+  </button>
 </nav>
 
 <script>
   var RACE_DATE = new Date('2027-03-25T08:00:00');
   var START_WEIGHT = 101.0;
+  var NL = String.fromCharCode(10);
 
   var DEFAULT_STATE = {
     apiKey: '',
@@ -554,7 +550,7 @@
 
   function loadState() {
     try {
-      var raw = window.localStorage.getItem('hyrox_coach_v4');
+      var raw = window.localStorage.getItem('hyrox_coach_v5');
       if (raw) {
         var parsed = JSON.parse(raw);
         if (parsed && parsed.nextWorkout) return parsed;
@@ -569,7 +565,7 @@
 
   function saveState() {
     try {
-      window.localStorage.setItem('hyrox_coach_v4', JSON.stringify(appState));
+      window.localStorage.setItem('hyrox_coach_v5', JSON.stringify(appState));
     } catch (e) {}
   }
 
@@ -595,16 +591,7 @@
     if (targetView) targetView.classList.add('active');
     if (targetBtn) targetBtn.classList.add('active');
     window.scrollTo(0, 0);
-    return false;
   }
-
-  function handleHashNav() {
-    var h = (window.location.hash || '').replace('#', '');
-    if (h === 'today' || h === 'log' || h === 'history' || h === 'settings') {
-      goTab(h);
-    }
-  }
-  window.addEventListener('hashchange', handleHashNav);
 
   function updateRangeLabels() {
     var h = parseInt(document.getElementById('logHamstring').value, 10);
@@ -677,6 +664,12 @@
   }
 
   function renderUI() {
+    var statusEl = document.getElementById('jsStatus');
+    if (statusEl) {
+      statusEl.textContent = 'v5 • Active';
+      statusEl.style.color = '#22c55e';
+    }
+
     var days = getDaysToRace();
     document.getElementById('countdownBadge').textContent = days + ' Days to 25 Mar 2027';
 
@@ -920,7 +913,7 @@
 
   function resetAllData() {
     if (confirm('Reset all logged workouts and settings?')) {
-      try { window.localStorage.removeItem('hyrox_coach_v4'); } catch (e) {}
+      try { window.localStorage.removeItem('hyrox_coach_v5'); } catch (e) {}
       appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       saveState();
       renderUI();
@@ -941,28 +934,31 @@
 
   function shareNextWorkout() {
     var nw = appState.nextWorkout;
-    var msg = 'HYROX Prep (' + getDaysToRace() + ' days to 25 Mar 2027)
-Readiness: ' + document.getElementById('readinessPct').textContent + ' | Weight: ' + appState.currentWeight + 'kg | Hamstring: ' + appState.lastHamstring + '/10
-
-Next Session: ' + nw.title + '
-' + nw.steps.map(function(s) { return '• ' + s; }).join('
-');
-    shareText(msg);
+    var lines = [
+      'HYROX Prep (' + getDaysToRace() + ' days to 25 Mar 2027)',
+      'Readiness: ' + document.getElementById('readinessPct').textContent + ' | Weight: ' + appState.currentWeight + 'kg | Hamstring: ' + appState.lastHamstring + '/10',
+      '',
+      'Next Session: ' + nw.title
+    ];
+    for (var i = 0; i < nw.steps.length; i++) {
+      lines.push('- ' + nw.steps[i]);
+    }
+    shareText(lines.join(NL));
   }
 
   function shareFullReport() {
     var recent = appState.logs.slice(-5).map(function(l) {
       return '- ' + l.date + ': ' + l.type + ' (' + l.duration + 'm) | Ham ' + l.hamstring + '/10 | RPE ' + l.rpe + '/10 | ' + l.weight + 'kg' + (l.notes ? ' (' + l.notes + ')' : '');
-    }).join('
-');
-    var msg = 'HYROX Readiness Report (' + getDaysToRace() + ' days out)
-Overall Readiness: ' + document.getElementById('readinessPct').textContent + '
-Current Weight: ' + appState.currentWeight + ' kg (Goal: ' + appState.targetWeight + ' kg)
-Sessions Completed: ' + appState.logs.length + '
-
-Recent Logs:
-' + (recent || 'None yet');
-    shareText(msg);
+    });
+    var lines = [
+      'HYROX Readiness Report (' + getDaysToRace() + ' days out)',
+      'Overall Readiness: ' + document.getElementById('readinessPct').textContent,
+      'Current Weight: ' + appState.currentWeight + ' kg (Goal: ' + appState.targetWeight + ' kg)',
+      'Sessions Completed: ' + appState.logs.length,
+      '',
+      'Recent Logs:'
+    ].concat(recent.length ? recent : ['None yet']);
+    shareText(lines.join(NL));
   }
 
   renderUI();
