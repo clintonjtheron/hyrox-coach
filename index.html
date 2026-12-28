@@ -2,966 +2,523 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HYROX Coach">
-<title>HYROX AI Prep Coach</title>
+<title>HYROX AI Prep Coach v6</title>
 <style>
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card-border: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #eab308;
-    --green: #22c55e;
-    --amber: #f59e0b;
-    --red: #ef4444;
-    --blue: #38bdf8;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    padding-bottom: 110px;
-    touch-action: manipulation;
-  }
-  header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    padding: 18px 16px 14px;
-    border-bottom: 1px solid var(--card-border);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
-  .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .brand {
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: 0.5px;
-    color: var(--accent);
-  }
-  .countdown-badge {
-    background: rgba(234, 179, 8, 0.15);
-    border: 1px solid rgba(234, 179, 8, 0.4);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-  .container {
-    padding: 14px;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  .view { display: none; }
-  .view.active { display: block; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-  .card-title {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: var(--muted);
-    font-weight: 700;
-    margin: 0 0 10px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .readiness-wrap {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .ring {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    background: conic-gradient(var(--accent) calc(var(--pct) * 1%), #334155 0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .ring-inner {
-    width: 66px;
-    height: 66px;
-    border-radius: 50%;
-    background: var(--card);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  .ring-val { font-size: 20px; font-weight: 800; color: var(--text); line-height: 1; }
-  .ring-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
-  .pillars {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .pillar {
-    background: rgba(15, 23, 42, 0.6);
-    padding: 8px;
-    border-radius: 10px;
-  }
-  .pillar-name { font-size: 11px; color: var(--muted); }
-  .pillar-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
-  .status-banner {
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .status-green { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
-  .status-amber { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d; }
-  .status-red { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
-  .workout-header {
-    font-size: 18px;
-    font-weight: 800;
-    margin: 0 0 6px 0;
-    color: var(--text);
-  }
-  .workout-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  .tag {
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--blue);
-  }
-  .tag-kcal { color: var(--green); }
-  .step-list {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: #e2e8f0;
-  }
-  .step-list li { margin-bottom: 6px; }
-  .primer-box {
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-top: 12px;
-    font-size: 12px;
-    color: #bae6fd;
-  }
-  .btn-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-  }
-  button {
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 16px;
-    cursor: pointer;
-    touch-action: manipulation;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  button:active { opacity: 0.75; }
-  .btn-primary {
-    background: var(--accent);
-    color: #0f172a;
-    flex: 1;
-  }
-  .btn-secondary {
-    background: #334155;
-    color: var(--text);
-  }
-  .btn-danger {
-    background: rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.4);
-  }
-  label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    margin: 12px 0 6px;
-    text-transform: uppercase;
-  }
-  input, select, textarea {
-    width: 100%;
-    background: #0f172a;
-    border: 1px solid var(--card-border);
-    color: var(--text);
-    border-radius: 10px;
-    padding: 11px 12px;
-    font-size: 16px;
-    font-family: inherit;
-  }
-  .range-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .range-val {
-    font-size: 18px;
-    font-weight: 800;
-    min-width: 48px;
-    text-align: center;
-  }
-  .upload-box {
-    border: 2px dashed var(--card-border);
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-    background: rgba(15, 23, 42, 0.5);
-    margin-top: 6px;
-  }
-  .preview-img {
-    max-width: 100%;
-    max-height: 180px;
-    border-radius: 8px;
-    margin-top: 10px;
-    display: none;
-  }
-  .history-item {
-    border-bottom: 1px solid var(--card-border);
-    padding: 12px 0;
-  }
-  .history-item:last-child { border-bottom: none; }
-  .hist-top {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .hist-sub {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-  .nav-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #1e293b;
-    border-top: 1px solid var(--card-border);
-    display: flex;
-    justify-content: space-around;
-    padding: 8px 4px env(safe-area-inset-bottom, 18px);
-    z-index: 9999;
-  }
-  .nav-btn {
-    background: transparent;
-    color: var(--muted);
-    padding: 8px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    border-radius: 8px;
-    flex: 1;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .nav-btn.active { color: var(--accent); }
-  .nav-icon { font-size: 20px; pointer-events: none; }
-  .nav-btn span { pointer-events: none; }
-  .toast {
-    position: fixed;
-    top: 70px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--green);
-    color: #0f172a;
-    font-weight: 700;
-    font-size: 13px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    display: none;
-    z-index: 10000;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
-  }
+:root{--bg:#0f172a;--card:#1e293b;--bdr:#334155;--txt:#f8fafc;--mut:#94a3b8;--acc:#eab308;--grn:#22c55e;--amb:#f59e0b;--red:#ef4444;--blu:#38bdf8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:105px;touch-action:manipulation}
+header{background:#111827;padding:16px 14px 12px;border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:50}
+.htop{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:17px;color:var(--acc)}
+.badge{background:rgba(234,179,8,.15);border:1px solid rgba(234,179,8,.4);color:var(--acc);font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px}
+.wrap{padding:12px;max-width:600px;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:12px}
+.ctitle{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--mut);font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.rwrap{display:flex;align-items:center;gap:14px}
+.ring{width:78px;height:78px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--pct)*1%),#334155 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rinner{width:60px;height:60px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rval{font-size:18px;font-weight:800;line-height:1}.rlbl{font-size:9px;color:var(--mut);text-transform:uppercase;margin-top:2px}
+.pillars{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pil{background:rgba(15,23,42,.6);padding:7px;border-radius:9px}
+.pname{font-size:10px;color:var(--mut)}.pval{font-size:13px;font-weight:700;margin-top:2px}
+.banner{padding:9px 11px;border-radius:10px;font-size:12px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bg-g{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4);color:#86efac}
+.bg-a{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#fcd34d}
+.bg-r{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#fca5a5}
+.wtitle{font-size:17px;font-weight:800;margin:0 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.tag{background:#0f172a;border:1px solid var(--bdr);padding:3px 7px;border-radius:6px;font-size:11px;font-weight:600;color:var(--blu)}
+.slist{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:#e2e8f0}
+.slist li{margin-bottom:5px}
+.chk-row{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:#cbd5e1;border-bottom:1px solid rgba(51,65,85,.5)}
+.chk-row:last-child{border-bottom:none}
+.chk-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);margin:0}
+.btn-row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+button{font-family:inherit;font-size:13px;font-weight:700;border:none;border-radius:10px;padding:11px 13px;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.75}
+.btn-p{background:var(--acc);color:#0f172a;flex:1}
+.btn-s{background:#334155;color:var(--txt)}
+.btn-d{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.btn-sm{padding:7px 10px;font-size:12px;border-radius:8px}
+.timer-disp{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;text-align:center;color:var(--acc);margin:4px 0}
+.pbar{height:8px;background:#0f172a;border-radius:99px;overflow:hidden;margin:6px 0}
+.pfill{height:100%;background:var(--grn);transition:width .2s}
+label{display:block;font-size:11px;font-weight:700;color:var(--mut);margin:10px 0 5px;text-transform:uppercase}
+input,select,textarea{width:100%;background:#0f172a;border:1px solid var(--bdr);color:var(--txt);border-radius:9px;padding:10px;font-size:15px;font-family:inherit}
+.rrow{display:flex;align-items:center;gap:10px}
+.rnum{font-size:16px;font-weight:800;min-width:44px;text-align:center}
+.ubox{border:2px dashed var(--bdr);border-radius:10px;padding:12px;text-align:center;background:rgba(15,23,42,.5)}
+.pimg{max-width:100%;max-height:150px;border-radius:8px;margin-top:8px;display:none}
+.hitem{border-bottom:1px solid var(--bdr);padding:10px 0}
+.hitem:last-child{border-bottom:none}
+.htop2{display:flex;justify-content:space-between;font-weight:700;font-size:13px}
+.hsub{font-size:11px;color:var(--mut);margin-top:3px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e293b;border-top:1px solid var(--bdr);display:flex;justify-content:space-around;padding:7px 4px env(safe-area-inset-bottom,16px);z-index:999}
+.nbtn{background:transparent;color:var(--mut);padding:6px 8px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.nbtn.active{color:var(--acc)}
+.nicon{font-size:18px;pointer-events:none}.nbtn span{pointer-events:none}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--grn);color:#0f172a;font-weight:700;font-size:12px;padding:8px 16px;border-radius:999px;display:none;z-index:9999}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="header-top">
-    <div class="brand">HYROX AI COACH <span id="jsStatus" style="font-size:11px;color:var(--muted);">v5</span></div>
-    <div class="countdown-badge" id="countdownBadge">87 Days to 25 Mar 2027</div>
+  <div class="htop">
+    <div class="brand">HYROX AI COACH <span id="jsStat" style="font-size:11px;color:var(--mut)">v6</span></div>
+    <div class="badge" id="cdBadge">87 Days to 25 Mar 2027</div>
   </div>
 </header>
-
 <div class="toast" id="toast">Saved!</div>
 
-<div class="container">
-
-  <!-- VIEW 1: DASHBOARD & NEXT WORKOUT -->
+<div class="wrap">
+  <!-- TAB 1: COACH DASHBOARD -->
   <div class="view active" id="view-today">
     <div class="card">
-      <div class="card-title">
-        <span>HYROX Readiness Index</span>
-        <span id="phaseLabel" style="color:var(--accent)">Phase 1: Base</span>
-      </div>
-      <div class="readiness-wrap">
-        <div class="ring" id="readinessRing" style="--pct: 22;">
-          <div class="ring-inner">
-            <div class="ring-val" id="readinessPct">22%</div>
-            <div class="ring-lbl">Ready</div>
-          </div>
-        </div>
+      <div class="ctitle"><span>HYROX Readiness Index</span><span id="phLbl" style="color:var(--acc)">Phase 1: Base</span></div>
+      <div class="rwrap">
+        <div class="ring" id="rRing" style="--pct:22"><div class="rinner"><div class="rval" id="rPct">22%</div><div class="rlbl">Ready</div></div></div>
         <div class="pillars">
-          <div class="pillar">
-            <div class="pillar-name">Run Durability</div>
-            <div class="pillar-val" id="pRun" style="color:var(--blue)">20%</div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-name">Station & Bike</div>
-            <div class="pillar-val" id="pStation" style="color:var(--accent)">18%</div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-name">Hamstring Health</div>
-            <div class="pillar-val" id="pHamstring" style="color:var(--green)">85%</div>
-          </div>
-          <div class="pillar">
-            <div class="pillar-name">Weight (101->94kg)</div>
-            <div class="pillar-val" id="pWeight">101.0 kg</div>
-          </div>
+          <div class="pil"><div class="pname">Run Durability</div><div class="pval" id="pRun" style="color:var(--blu)">20%</div></div>
+          <div class="pil"><div class="pname">Station & Bike</div><div class="pval" id="pStn" style="color:var(--acc)">18%</div></div>
+          <div class="pil"><div class="pname">Hamstring Health</div><div class="pval" id="pHam" style="color:var(--grn)">85%</div></div>
+          <div class="pil"><div class="pname">Weight (101->94)</div><div class="pval" id="pWt">101.0 kg</div></div>
         </div>
       </div>
     </div>
 
-    <div id="hamstringBanner" class="status-banner status-green">
-      <span>🟢</span>
-      <span id="hamstringBannerText">Hamstring Green Light (0-2/10): Cleared for scheduled progression.</span>
+    <div id="hBanner" class="banner bg-g"><span>🟢</span><span id="hBannerTxt">Hamstring Green Light (1/10): Cleared for progression.</span></div>
+
+    <!-- MORNING TENDON CHECK-IN -->
+    <div class="card">
+      <div class="ctitle"><span>Morning Tendon Check-In (24h Test)</span><span id="mornVal" style="color:var(--grn)">1/10</span></div>
+      <div class="rrow">
+        <input type="range" id="mornSlider" min="0" max="10" value="1" oninput="document.getElementById('mornVal').textContent=this.value+'/10'">
+        <button type="button" class="btn-s btn-sm" onclick="logMorningTendon()">Update</button>
+      </div>
     </div>
 
+    <!-- RECOMMENDED WORKOUT + PRIMER CHECKLIST -->
     <div class="card">
-      <div class="card-title">
-        <span>Recommended Next Workout</span>
-        <span id="workoutSourceTag" style="color:var(--blue)">Adaptive Engine</span>
+      <div class="ctitle"><span>Next Workout</span><span id="wSrc" style="color:var(--blu)">Adaptive Engine</span></div>
+      <h2 class="wtitle" id="wTitle">W1 D1: Progressive Walk/Run + Lower Control</h2>
+      <div class="meta">
+        <span class="tag" id="wSport">Run + Strength</span>
+        <span class="tag" id="wDur">50 mins</span>
+        <span class="tag" style="color:var(--grn)" id="wKcal">2,250 kcal | 185g P</span>
       </div>
-      <h2 class="workout-header" id="nextTitle">W1 D1: Progressive Walk/Run + Lower Control</h2>
-      <div class="workout-meta">
-        <span class="tag" id="nextSport">Run + Strength</span>
-        <span class="tag" id="nextDur">50 mins</span>
-        <span class="tag tag-kcal" id="nextKcal">Target: 2,250 kcal | 185g P</span>
+      <ul class="slist" id="wSteps"></ul>
+
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--bdr)">
+        <div class="ctitle" style="margin-bottom:4px"><span>8-Min Pre-Session Primer</span><button type="button" class="btn-s btn-sm" style="padding:3px 7px;font-size:10px" onclick="resetPrimer()">Reset</button></div>
+        <label class="chk-row"><input type="checkbox" id="chk1" onchange="savePrimer()"> 2x15 Short-Lever Glute Bridges (3s hold)</label>
+        <label class="chk-row"><input type="checkbox" id="chk2" onchange="savePrimer()"> 2x12 Side-Plank Clamshells / side</label>
+        <label class="chk-row"><input type="checkbox" id="chk3" onchange="savePrimer()"> 2x8 Slow Eccentric Slides / Curls (4s lower)</label>
       </div>
-      <ul class="step-list" id="nextSteps">
-        <li><strong>Run:</strong> 7 min brisk walk warm-up -> 5 x (5 min easy jog @ 8:00-8:30/km + 2 min walk) -> 5 min cool-down.</li>
-        <li><strong>Goblet Box Squats:</strong> 3 x 10 reps (12 kg DB, parallel box height).</li>
-        <li><strong>Bodyweight Reverse Lunges:</strong> 3 x 8 reps/leg.</li>
-        <li><strong>Banded Sled Push March:</strong> 3 x 35 sec (50 deg upright torso, short choppy steps).</li>
-      </ul>
-      <div class="primer-box">
-        <strong>8-Min Mandatory Primer:</strong> 2x15 Short-Lever Glute Bridges • 2x12 Side-Plank Clamshells • 2x8 Slow Eccentric Hamstring Slides/Curls (4s lower).
+
+      <div class="btn-row">
+        <button type="button" class="btn-p" onclick="goTab('log')">Log This Session</button>
+        <button type="button" class="btn-s" onclick="shareNext()">Share</button>
+      </div>
+    </div>
+
+    <!-- CIRCUIT & REST TIMER -->
+    <div class="card">
+      <div class="ctitle"><span>HYROX Station & Rest Timer</span><span id="rndTxt" style="color:var(--acc)">Round 1</span></div>
+      <div class="timer-disp" id="tmrDisp">00:35</div>
+      <div class="btn-row" style="justify-content:center;margin-top:6px">
+        <button type="button" class="btn-s btn-sm" onclick="setTimer(35)">35s Sled</button>
+        <button type="button" class="btn-s btn-sm" onclick="setTimer(45)">45s Hold</button>
+        <button type="button" class="btn-s btn-sm" onclick="setTimer(60)">60s Rest</button>
+        <button type="button" class="btn-s btn-sm" onclick="setTimer(90)">90s Rest</button>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn-primary" onclick="goTab('log')">Log This Session</button>
-        <button type="button" class="btn-secondary" onclick="shareNextWorkout()">Share</button>
+        <button type="button" class="btn-p btn-sm" id="tmrBtn" onclick="toggleTimer()">Start</button>
+        <button type="button" class="btn-s btn-sm" onclick="resetTimer()">Reset</button>
+        <button type="button" class="btn-s btn-sm" onclick="nextRound()">+1 Round</button>
+      </div>
+    </div>
+
+    <!-- DAILY CALORIE & PROTEIN TRACKER -->
+    <div class="card">
+      <div class="ctitle"><span>Daily Nutrition Tracker</span><button type="button" class="btn-s btn-sm" style="padding:3px 7px;font-size:10px" onclick="resetMacros()">New Day</button></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <span>Protein: <strong id="proCur">0</strong> / <span id="proTgt">185</span>g</span>
+        <span>Calories: <strong id="calCur">0</strong> / <span id="calTgt">2250</span> kcal</span>
+      </div>
+      <div class="pbar"><div class="pfill" id="proBar" style="width:0%"></div></div>
+      <div class="btn-row">
+        <button type="button" class="btn-s btn-sm" style="flex:1" onclick="addMacro(30,250)">+30g Pro / 250 kcal</button>
+        <button type="button" class="btn-s btn-sm" style="flex:1" onclick="addMacro(45,550)">+45g Pro / 550 kcal</button>
       </div>
     </div>
   </div>
 
-  <!-- VIEW 2: LOG WORKOUT / SCAN SCREENSHOT -->
+  <!-- TAB 2: LOG / SCAN -->
   <div class="view" id="view-log">
     <div class="card">
-      <div class="card-title">Log Completed Workout & Check-In</div>
-
-      <label>Garmin / Strava Screenshot (Optional AI Scan)</label>
-      <div class="upload-box">
-        <input type="file" id="screenshotInput" accept="image/*" onchange="handleImageUpload(event)">
-        <div style="font-size:12px; color:var(--muted); margin-top:6px;">Upload a Garmin/Strava summary screenshot to auto-analyze pace, HR, or watts.</div>
-        <img id="imgPreview" class="preview-img" alt="Preview">
+      <div class="ctitle">Log Workout & Garmin/Strava Scan</div>
+      <label>Upload Screenshot (Optional AI Scan)</label>
+      <div class="ubox">
+        <input type="file" id="imgIn" accept="image/*" onchange="handleImg(event)">
+        <img id="imgPrev" class="pimg" alt="Preview">
       </div>
-
       <label>Session Type</label>
       <select id="logType">
         <option value="Walk/Run Progression">Walk/Run Progression</option>
         <option value="Continuous Run">Continuous Easy Run</option>
         <option value="Interval / Race Pace Run">Interval / Race Pace Run</option>
-        <option value="Tacx Zone 2 Spin">Tacx Zone 2 Spin (115-135W)</option>
+        <option value="Tacx Zone 2 Spin">Tacx Zone 2 Spin</option>
         <option value="Tacx N2F D1/D2 Intervals">Tacx N2F D1/D2 Intervals</option>
         <option value="HYROX Compromised Circuit">HYROX Compromised Circuit</option>
         <option value="Strength / Sled Sim">Strength / Sled Sim</option>
         <option value="Social Padel / Active Recovery">Social Padel / Active Recovery</option>
       </select>
-
-      <div style="display:flex; gap:10px;">
-        <div style="flex:1;">
-          <label>Duration (Mins)</label>
-          <input type="number" id="logDuration" value="40" min="5" max="240">
-        </div>
-        <div style="flex:1;">
-          <label>Body Weight (kg)</label>
-          <input type="number" id="logWeight" step="0.1" value="101.0">
-        </div>
+      <div style="display:flex;gap:8px">
+        <div style="flex:1"><label>Duration (Mins)</label><input type="number" id="logDur" value="40"></div>
+        <div style="flex:1"><label>Weight (kg)</label><input type="number" id="logWt" step="0.1" value="101.0"></div>
       </div>
-
-      <label>Hamstring Discomfort (0 = Pain-Free, 10 = Severe)</label>
-      <div class="range-row">
-        <input type="range" id="logHamstring" min="0" max="10" value="1" oninput="updateRangeLabels()" onchange="updateRangeLabels()">
-        <div class="range-val" id="hamstringVal" style="color:var(--green)">1/10</div>
+      <label>Hamstring Discomfort (0-10)</label>
+      <div class="rrow">
+        <input type="range" id="logHam" min="0" max="10" value="1" oninput="updSliders()">
+        <div class="rnum" id="hamVal" style="color:var(--grn)">1/10</div>
       </div>
-      <div style="font-size:11px; color:var(--muted); margin-top:2px;">3+/10 automatically triggers a zero-impact Tacx Zone 2 recovery swap.</div>
-
-      <label>Session Effort / RPE (1-10)</label>
-      <div class="range-row">
-        <input type="range" id="logRpe" min="1" max="10" value="6" oninput="updateRangeLabels()" onchange="updateRangeLabels()">
-        <div class="range-val" id="rpeVal">6/10</div>
+      <label>Effort / RPE (1-10)</label>
+      <div class="rrow">
+        <input type="range" id="logRpe" min="1" max="10" value="6" oninput="updSliders()">
+        <div class="rnum" id="rpeVal">6/10</div>
       </div>
-
-      <label>Notes (Pace, Avg HR, Watts, or Station Feedback)</label>
-      <textarea id="logNotes" rows="3" placeholder="e.g., 38 mins, avg pace 8:10/km, avg HR 122 bpm, hamstring warmed up nicely..."></textarea>
-
+      <label>Notes (Pace, HR, Watts, Station Split)</label>
+      <textarea id="logNotes" rows="3" placeholder="e.g., 38m, avg pace 8:10/km, HR 122 bpm..."></textarea>
       <div class="btn-row">
-        <button type="button" class="btn-primary" id="saveLogBtn" onclick="submitWorkoutLog()">Save & Generate Next Workout</button>
+        <button type="button" class="btn-p" id="saveBtn" onclick="submitLog()">Save & Generate Next Workout</button>
       </div>
     </div>
   </div>
 
-  <!-- VIEW 3: HISTORY & EXPORT -->
+  <!-- TAB 3: HISTORY & WEIGHT TREND -->
   <div class="view" id="view-history">
     <div class="card">
-      <div class="card-title">
-        <span>Completed Sessions</span>
-        <span id="totalSessionsCount">0 Logged</span>
-      </div>
-      <div id="historyList">
-        <div style="color:var(--muted); font-size:13px; padding:10px 0;">No sessions logged yet. Tap "Log / Scan" below after your first workout.</div>
-      </div>
+      <div class="ctitle"><span>Weight Loss Trajectory</span><span id="wtDelta" style="color:var(--grn)">0.0 kg lost</span></div>
+      <div id="wtChart" style="display:flex;align-items:flex-end;gap:6px;height:70px;padding-top:10px"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle"><span>Completed Sessions</span><span id="totCnt">0 Logged</span></div>
+      <div id="hList"></div>
       <div class="btn-row">
-        <button type="button" class="btn-secondary" style="flex:1;" onclick="shareFullReport()">Share Progress Report</button>
+        <button type="button" class="btn-s" style="flex:1" onclick="shareReport()">Share Progress Report</button>
       </div>
     </div>
   </div>
 
-  <!-- VIEW 4: SETTINGS & AI SETUP -->
+  <!-- TAB 4: AI SETUP, ZONES & BACKUP -->
   <div class="view" id="view-settings">
     <div class="card">
-      <div class="card-title">Gemini AI Vision Setup (Optional)</div>
-      <p style="font-size:13px; color:var(--muted); line-height:1.45; margin-top:0;">
-        Paste a free <strong>Google AI Studio (Gemini) API key</strong> to let the app read your uploaded Garmin/Strava screenshots and tailor every next workout dynamically. Without a key, the built-in offline HYROX rule engine runs automatically.
-      </p>
-      <label>Gemini API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+      <div class="ctitle">Live Tacx Power Zones (From FTP)</div>
+      <div id="ftpZones" style="font-size:13px;line-height:1.6;color:#e2e8f0"></div>
+    </div>
 
+    <div class="card">
+      <div class="ctitle">Gemini AI & Profile Settings</div>
+      <label>Gemini API Key (Google AI Studio)</label>
+      <input type="password" id="apiIn" placeholder="AIzaSy...">
       <label>Current Tacx FTP (Watts)</label>
-      <input type="number" id="ftpInput" value="175">
-
+      <input type="number" id="ftpIn" value="175">
       <label>Target Race Weight (kg)</label>
-      <input type="number" id="targetWeightInput" step="0.5" value="94.0">
-
+      <input type="number" id="twtIn" step="0.5" value="94.0">
       <div class="btn-row">
-        <button type="button" class="btn-primary" onclick="saveSettings()">Save Settings</button>
-        <button type="button" class="btn-danger" onclick="resetAllData()">Reset Data</button>
+        <button type="button" class="btn-p" onclick="saveCfg()">Save Settings</button>
+        <button type="button" class="btn-d" onclick="resetAll()">Reset</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-title">Daily Calorie-Cycling Targets</div>
-      <ul class="step-list" style="font-size:13px;">
-        <li><strong>Run / Circuit / Strength Days:</strong> 2,250 kcal | 185g Protein | 230g Carbs | 65g Fat</li>
-        <li><strong>Tacx Easy Spin / Rest Days:</strong> 1,950 kcal | 180g Protein | 165g Carbs | 62g Fat</li>
-        <li><strong>Taper (15-25 Mar 2027):</strong> 2,650 kcal (Maintenance carbs for race glycogen)</li>
-      </ul>
+      <div class="ctitle">Backup & Restore Data</div>
+      <p style="font-size:12px;color:var(--mut);margin-top:0">Export your logs and settings to iPhone Files anytime so you never lose progress.</p>
+      <div class="btn-row">
+        <button type="button" class="btn-s" style="flex:1" onclick="exportBackup()">Export Backup</button>
+        <button type="button" class="btn-s" style="flex:1" onclick="document.getElementById('impFile').click()">Restore Backup</button>
+        <input type="file" id="impFile" accept=".json" style="display:none" onchange="importBackup(event)">
+      </div>
     </div>
   </div>
-
 </div>
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="nav-bar">
-  <button type="button" class="nav-btn active" id="nav-today" onclick="goTab('today')">
-    <span class="nav-icon">⚡</span>
-    <span>Coach</span>
-  </button>
-  <button type="button" class="nav-btn" id="nav-log" onclick="goTab('log')">
-    <span class="nav-icon">➕</span>
-    <span>Log / Scan</span>
-  </button>
-  <button type="button" class="nav-btn" id="nav-history" onclick="goTab('history')">
-    <span class="nav-icon">📊</span>
-    <span>History</span>
-  </button>
-  <button type="button" class="nav-btn" id="nav-settings" onclick="goTab('settings')">
-    <span class="nav-icon">⚙️</span>
-    <span>AI Setup</span>
-  </button>
+<nav class="nav">
+  <button type="button" class="nbtn active" id="nav-today" onclick="goTab('today')"><span class="nicon">⚡</span><span>Coach</span></button>
+  <button type="button" class="nbtn" id="nav-log" onclick="goTab('log')"><span class="nicon">➕</span><span>Log / Scan</span></button>
+  <button type="button" class="nbtn" id="nav-history" onclick="goTab('history')"><span class="nicon">📊</span><span>History</span></button>
+  <button type="button" class="nbtn" id="nav-settings" onclick="goTab('settings')"><span class="nicon">⚙️</span><span>AI Setup</span></button>
 </nav>
 
 <script>
-  var RACE_DATE = new Date('2027-03-25T08:00:00');
-  var START_WEIGHT = 101.0;
-  var NL = String.fromCharCode(10);
+var RACE_DATE = new Date('2027-03-25T08:00:00');
+var START_WT = 101.0;
+var NL = String.fromCharCode(10);
 
-  var DEFAULT_STATE = {
-    apiKey: '',
-    ftp: 175,
-    targetWeight: 94.0,
-    currentWeight: 101.0,
-    lastHamstring: 1,
-    logs: [],
-    nextWorkout: {
-      source: 'Adaptive Engine',
-      title: 'W1 D1: Progressive Walk/Run + Lower Control',
-      sport: 'Run + Strength',
-      duration: '50 mins',
-      kcal: 'Target: 2,250 kcal | 185g P',
-      steps: [
-        'Run: 7 min brisk walk warm-up -> 5 x (5 min easy jog @ 8:00-8:30/km + 2 min walk) -> 5 min cool-down.',
-        'Goblet Box Squats: 3 x 10 reps (12 kg DB, parallel box height).',
-        'Bodyweight Reverse Lunges: 3 x 8 reps/leg.',
-        'Banded Sled Push March: 3 x 35 sec (50 deg upright torso, short choppy steps).'
-      ]
+var DEF_STATE = {
+  apiKey: '', ftp: 175, targetWeight: 94.0, currentWeight: 101.0, lastHamstring: 1,
+  primer: [false, false, false], pro: 0, kcal: 0, logs: [],
+  nextWorkout: {
+    source: 'Adaptive Engine', title: 'W1 D1: Progressive Walk/Run + Lower Control',
+    sport: 'Run + Strength', duration: '50 mins', kcal: '2,250 kcal | 185g P', isRunDay: true,
+    steps: [
+      'Run: 7m brisk walk -> 5x (5m jog @ 8:00-8:30/km + 2m walk) -> 5m cool-down.',
+      'Goblet Box Squats: 3x10 reps (12 kg DB, parallel box height).',
+      'Bodyweight Reverse Lunges: 3x8 reps/leg.',
+      'Banded Sled Push March: 3x35s (50 deg torso, short steps).'
+    ]
+  }
+};
+
+function loadSt() {
+  try {
+    var r = window.localStorage.getItem('hyrox_v6');
+    if (r) { var p = JSON.parse(r); if (p && p.nextWorkout) return p; }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEF_STATE));
+}
+var st = loadSt();
+var upB64 = null, upMime = null;
+
+function saveSt() { try { window.localStorage.setItem('hyrox_v6', JSON.stringify(st)); } catch (e) {} }
+function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(function(){ t.style.display = 'none'; }, 2200); }
+function goTab(tab) {
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+  document.querySelectorAll('.nbtn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('view-' + tab).classList.add('active');
+  document.getElementById('nav-' + tab).classList.add('active');
+  window.scrollTo(0, 0);
+}
+function daysLeft() { return Math.max(0, Math.ceil((RACE_DATE - new Date()) / 86400000)); }
+
+// Timer logic
+var tmrSec = 35, tmrBase = 35, tmrInt = null, rnd = 1;
+function fmtTmr(s) { var m = Math.floor(s/60), sc = s%60; return (m<10?'0':'')+m+':'+(sc<10?'0':'')+sc; }
+function setTimer(s) { clearInterval(tmrInt); tmrInt = null; tmrBase = s; tmrSec = s; document.getElementById('tmrDisp').textContent = fmtTmr(s); document.getElementById('tmrBtn').textContent = 'Start'; }
+function resetTimer() { setTimer(tmrBase); }
+function nextRound() { rnd++; document.getElementById('rndTxt').textContent = 'Round ' + rnd; resetTimer(); }
+function toggleTimer() {
+  if (tmrInt) { clearInterval(tmrInt); tmrInt = null; document.getElementById('tmrBtn').textContent = 'Resume'; return; }
+  document.getElementById('tmrBtn').textContent = 'Pause';
+  tmrInt = setInterval(function() {
+    tmrSec--;
+    if (tmrSec <= 0) {
+      clearInterval(tmrInt); tmrInt = null; tmrSec = 0;
+      document.getElementById('tmrBtn').textContent = 'Done';
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      toast('Interval Complete!');
     }
+    document.getElementById('tmrDisp').textContent = fmtTmr(tmrSec);
+  }, 1000);
+}
+
+// Primer & Macros
+function savePrimer() { st.primer = [document.getElementById('chk1').checked, document.getElementById('chk2').checked, document.getElementById('chk3').checked]; saveSt(); }
+function resetPrimer() { st.primer = [false, false, false]; saveSt(); render(); }
+function addMacro(p, k) { st.pro += p; st.kcal += k; saveSt(); render(); toast('Added +' + p + 'g Protein'); }
+function resetMacros() { st.pro = 0; st.kcal = 0; saveSt(); render(); toast('Daily Macros Reset'); }
+
+function logMorningTendon() {
+  var v = parseInt(document.getElementById('mornSlider').value, 10);
+  st.lastHamstring = v;
+  if (v >= 3) {
+    st.nextWorkout = ruleNext({ hamstring: v });
+    toast('Swapped to Zone 2 Tacx Spin to protect tendon');
+  } else {
+    toast('Morning check-in saved (' + v + '/10)');
+  }
+  saveSt(); render();
+}
+
+function updSliders() {
+  var h = parseInt(document.getElementById('logHam').value, 10);
+  var r = parseInt(document.getElementById('logRpe').value, 10);
+  var el = document.getElementById('hamVal');
+  el.textContent = h + '/10';
+  el.style.color = h <= 2 ? 'var(--grn)' : (h <= 4 ? 'var(--amb)' : 'var(--red)');
+  document.getElementById('rpeVal').textContent = r + '/10';
+}
+
+function handleImg(e) {
+  var f = e.target.files[0]; if (!f) return;
+  upMime = f.type || 'image/jpeg';
+  var rd = new FileReader();
+  rd.onload = function(ev) {
+    upB64 = ev.target.result.split(',')[1];
+    var im = document.getElementById('imgPrev'); im.src = ev.target.result; im.style.display = 'block';
   };
+  rd.readAsDataURL(f);
+}
 
-  function loadState() {
-    try {
-      var raw = window.localStorage.getItem('hyrox_coach_v5');
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.nextWorkout) return parsed;
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+function render() {
+  var js = document.getElementById('jsStat'); js.textContent = 'v6 • Active'; js.style.color = '#22c55e';
+  var d = daysLeft();
+  document.getElementById('cdBadge').textContent = d + ' Days to 25 Mar 2027';
+  document.getElementById('phLbl').textContent = d <= 11 ? 'Phase 4: Taper' : (d <= 39 ? 'Phase 3: Race Prep' : (d <= 67 ? 'Phase 2: FTP & Load' : 'Phase 1: Base'));
+
+  var rCnt = st.logs.filter(function(l){ var t=l.type.toLowerCase(); return t.indexOf('run')!==-1||t.indexOf('circuit')!==-1; }).length;
+  var sCnt = st.logs.filter(function(l){ var t=l.type.toLowerCase(); return t.indexOf('tacx')!==-1||t.indexOf('circuit')!==-1||t.indexOf('strength')!==-1; }).length;
+  var rSc = Math.min(100, Math.round(18 + rCnt * 3.5));
+  var sSc = Math.min(100, Math.round(15 + sCnt * 3.8));
+  var hSc = Math.max(20, 100 - st.lastHamstring * 12);
+  var wSc = Math.min(100, Math.round(25 + (Math.max(0, START_WT - st.currentWeight) / Math.max(1, START_WT - st.targetWeight)) * 75));
+  var ov = Math.round(rSc*0.35 + sSc*0.30 + hSc*0.20 + wSc*0.15);
+
+  document.getElementById('rPct').textContent = ov + '%';
+  document.getElementById('rRing').style.setProperty('--pct', ov);
+  document.getElementById('pRun').textContent = rSc + '%';
+  document.getElementById('pStn').textContent = sSc + '%';
+  document.getElementById('pHam').textContent = hSc + '%';
+  document.getElementById('pHam').style.color = st.lastHamstring <= 2 ? 'var(--grn)' : (st.lastHamstring <= 4 ? 'var(--amb)' : 'var(--red)');
+  document.getElementById('pWt').textContent = Number(st.currentWeight).toFixed(1) + ' kg';
+
+  var hb = document.getElementById('hBanner'), ht = document.getElementById('hBannerTxt');
+  hb.className = 'banner ' + (st.lastHamstring <= 2 ? 'bg-g' : (st.lastHamstring <= 4 ? 'bg-a' : 'bg-r'));
+  ht.textContent = st.lastHamstring <= 2 ? 'Hamstring Green Light (' + st.lastHamstring + '/10): Cleared for progression.' : (st.lastHamstring <= 4 ? 'Tendon Caution (' + st.lastHamstring + '/10): Swapped to zero-impact Tacx Zone 2.' : 'Flare Alert (' + st.lastHamstring + '/10): Rest & gentle walk only.');
+
+  document.getElementById('mornSlider').value = st.lastHamstring;
+  document.getElementById('mornVal').textContent = st.lastHamstring + '/10';
+
+  var nw = st.nextWorkout;
+  document.getElementById('wSrc').textContent = nw.source;
+  document.getElementById('wTitle').textContent = nw.title;
+  document.getElementById('wSport').textContent = nw.sport;
+  document.getElementById('wDur').textContent = nw.duration;
+  document.getElementById('wKcal').textContent = nw.kcal;
+  var ul = document.getElementById('wSteps'); ul.innerHTML = '';
+  nw.steps.forEach(function(s){ var li = document.createElement('li'); li.textContent = s; ul.appendChild(li); });
+
+  document.getElementById('chk1').checked = !!st.primer[0];
+  document.getElementById('chk2').checked = !!st.primer[1];
+  document.getElementById('chk3').checked = !!st.primer[2];
+
+  var pTgt = nw.isRunDay ? 185 : 180;
+  var cTgt = d <= 11 ? 2650 : (nw.isRunDay ? 2250 : 1950);
+  document.getElementById('proCur').textContent = st.pro;
+  document.getElementById('proTgt').textContent = pTgt;
+  document.getElementById('calCur').textContent = st.kcal;
+  document.getElementById('calTgt').textContent = cTgt;
+  document.getElementById('proBar').style.width = Math.min(100, Math.round((st.pro / pTgt) * 100)) + '%';
+
+  var ftp = st.ftp || 175;
+  document.getElementById('ftpZones').innerHTML =
+    '• <strong>Zone 2 Aerobic Spin (65-77%):</strong> ' + Math.round(ftp*0.65) + ' - ' + Math.round(ftp*0.77) + ' W (85-95 RPM)<br>' +
+    '• <strong>N2F Recovery / Tempo (82%):</strong> ~' + Math.round(ftp*0.82) + ' W<br>' +
+    '• <strong>N2F D2 Erg Intervals (113%):</strong> ~' + Math.round(ftp*1.13) + ' W<br>' +
+    '• <strong>N2F D1 Bursts (120%):</strong> ~' + Math.round(ftp*1.20) + ' W';
+
+  document.getElementById('apiIn').value = st.apiKey || '';
+  document.getElementById('ftpIn').value = ftp;
+  document.getElementById('twtIn').value = st.targetWeight || 94.0;
+  document.getElementById('logWt').value = Number(st.currentWeight).toFixed(1);
+
+  var lost = (START_WT - st.currentWeight).toFixed(1);
+  document.getElementById('wtDelta').textContent = (lost >= 0 ? lost + ' kg lost' : '+' + Math.abs(lost) + ' kg');
+  var wts = [START_WT].concat(st.logs.slice(-7).map(function(l){ return Number(l.weight); }));
+  var minW = Math.min.apply(null, wts) - 1, maxW = Math.max.apply(null, wts) + 0.5;
+  document.getElementById('wtChart').innerHTML = wts.map(function(w){
+    var h = Math.max(15, Math.round(((w - minW) / Math.max(1, maxW - minW)) * 55));
+    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center"><span style="font-size:9px;color:var(--mut);margin-bottom:2px">' + w.toFixed(1) + '</span><div style="width:100%;height:' + h + 'px;background:var(--blu);border-radius:4px"></div></div>';
+  }).join('');
+
+  document.getElementById('totCnt').textContent = st.logs.length + ' Logged';
+  var hl = document.getElementById('hList');
+  if (!st.logs.length) {
+    hl.innerHTML = '<div style="color:var(--mut);font-size:13px;padding:8px 0">No sessions logged yet.</div>';
+  } else {
+    hl.innerHTML = st.logs.slice().reverse().map(function(it){
+      return '<div class="hitem"><div class="htop2"><span>' + it.type + ' (' + it.duration + 'm)</span><span style="color:' + (it.hamstring<=2?'var(--grn)':'var(--amb)') + '">Ham: ' + it.hamstring + '/10</span></div><div class="hsub">' + it.date + ' • RPE ' + it.rpe + '/10 • ' + it.weight + ' kg</div>' + (it.notes ? '<div style="font-size:12px;color:#cbd5e1;margin-top:3px">' + it.notes + '</div>' : '') + '</div>';
+    }).join('');
   }
+}
 
-  var appState = loadState();
-  var uploadedBase64 = null;
-  var uploadedMime = null;
+function ruleNext(last) {
+  var z2L = Math.round(st.ftp * 0.65), z2H = Math.round(st.ftp * 0.77), cnt = st.logs.length;
+  if (last.hamstring >= 5) return { source: 'Rehab Override', title: 'Recovery: 30m Easy Walk & Pelvic Reset', sport: 'Recovery', duration: '30 mins', kcal: '1,950 kcal | 180g P', isRunDay: false, steps: ['Skip running & lunges today.', '30m flat walk + 90/90 wall breathing.', 'Optional: 15m EMS Recovery Mode (1-10 Hz) on mid-hamstring.'] };
+  if (last.hamstring >= 3) return { source: 'Tendon Swap', title: 'Tacx Zone 2 Spin (' + z2L + '-' + z2H + 'W) + Upper', sport: 'Tacx + Upper', duration: '45 mins', kcal: '1,950 kcal | 180g P', isRunDay: false, steps: ['Tacx Spin: 40-45m at ' + z2L + '-' + z2H + ' W (85-95 RPM).', 'Upper: 3x12 Push-Ups + 3x10/arm 1-Arm DB Row (12kg).', 'Banded Sled Pull: 3x35s in high quarter-squat.'] };
+  var cyc = cnt % 5;
+  if (cyc === 1) return { source: 'Adaptive Engine', title: 'Tacx Zone 2 Spin (' + z2L + '-' + z2H + 'W) + Upper', sport: 'Tacx + Strength', duration: '50 mins', kcal: '1,950 kcal | 180g P', isRunDay: false, steps: ['Tacx Spin: 40m steady Zone 2 at ' + z2L + '-' + z2H + ' W (85-95 RPM).', 'Push-Ups / Floor Press: 3x10-12 reps.', 'Banded Sled Pull: 3x35s hand-over-hand.', '1-Arm DB Row: 3x10/arm (12kg DB).'] };
+  if (cyc === 2) return { source: 'Adaptive Engine', title: 'HYROX Compromised Circuit (4 Rounds)', sport: 'Run + Stations', duration: '45 mins', kcal: '2,250 kcal | 185g P', isRunDay: true, steps: ['4 Rounds (90s rest between rounds):', '500m Run (~7:45-8:15/km).', '20m Farmers Carry (2x20kg DBs).', '12 Parallel Wall Balls (10kg) + 8 Burpee Step-Backs.'] };
+  if (cyc === 3) return { source: 'Adaptive Engine', title: 'Long Aerobic Run + Grip Finisher', sport: 'Run + Grip', duration: '55 mins', kcal: '2,250 kcal | 185g P', isRunDay: true, steps: ['Run: ' + (cnt < 10 ? '45m (7m jog / 1m walk x5)' : '50-55m continuous easy run') + ' @ ~8:00-8:30/km.', 'Grip: 3x45s Farmers Carry Static Hold (2x20kg DBs).'] };
+  if (cyc === 4) return { source: 'Adaptive Engine', title: 'Long Zone 2 Tacx Spin (' + z2L + '-' + z2H + 'W) + Core', sport: 'Tacx + Core', duration: '55 mins', kcal: '1,950 kcal | 180g P', isRunDay: false, steps: ['Tacx Spin: 50m steady Zone 2 at ' + z2L + '-' + z2H + ' W (85-95 RPM).', 'Core (3 rounds): 10/side Dead Bugs + 30s/side Side Planks.'] };
+  return { source: 'Adaptive Engine', title: 'Progressed Run + Lower-Body Strength', sport: 'Run + Strength', duration: '55 mins', kcal: '2,250 kcal | 185g P', isRunDay: true, steps: [cnt < 12 ? 'Run: 6m walk -> 4x (8m jog @ 7:50-8:20/km + 1m walk).' : 'Run: 10m warm-up -> 4x800m @ 7:15-7:40/km (90s rest).', 'Goblet Box Squats / Split Squats: 3x10 (12kg DBs).', 'Reverse Lunges: 3x8/leg + Banded Sled Push March: 3x40s.'] };
+}
 
-  function saveState() {
-    try {
-      window.localStorage.setItem('hyrox_coach_v5', JSON.stringify(appState));
-    } catch (e) {}
+function fetchAI(last) {
+  var p = 'HYROX coach for 49yo male (180cm, ' + st.currentWeight + 'kg, goal ' + st.targetWeight + 'kg), race 25 Mar 2027 (' + daysLeft() + 'd left). Equip: 2x20kg & 2x12kg DBs, 8kg KB, 10kg wall ball, bands, box, treadmill, Tacx (FTP ' + st.ftp + 'W). High hamstring recovery: if hamstring>=3/10 swap running for Zone 2 Tacx. Completed: ' + last.type + ', ' + last.duration + 'm, Ham ' + last.hamstring + '/10, RPE ' + last.rpe + '/10, Notes: "' + last.notes + '". Return ONLY valid JSON: {"title":"str","sport":"str","duration":"str","kcal":"str","isRunDay":true,"steps":["s1","s2","s3"]}';
+  var parts = [{ text: p }];
+  if (upB64) parts.push({ inline_data: { mime_type: upMime, data: upB64 } });
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(st.apiKey), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: parts }] })
+  }).then(function(r){ if(!r.ok) throw new Error(); return r.json(); }).then(function(d){
+    var j = JSON.parse(d.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim());
+    j.source = upB64 ? 'Gemini Vision AI' : 'Gemini AI Coach';
+    return j;
+  });
+}
+
+function submitLog() {
+  var btn = document.getElementById('saveBtn');
+  var entry = {
+    date: new Date().toLocaleDateString('en-ZA', { day: '2-digit', month: 'short', year: 'numeric' }),
+    type: document.getElementById('logType').value,
+    duration: parseInt(document.getElementById('logDur').value, 10) || 30,
+    weight: parseFloat(document.getElementById('logWt').value) || st.currentWeight,
+    hamstring: parseInt(document.getElementById('logHam').value, 10),
+    rpe: parseInt(document.getElementById('logRpe').value, 10),
+    notes: document.getElementById('logNotes').value.trim()
+  };
+  st.logs.push(entry); st.currentWeight = entry.weight; st.lastHamstring = entry.hamstring;
+  btn.textContent = st.apiKey ? 'Analyzing with AI...' : 'Updating...';
+  function done() {
+    upB64 = null; document.getElementById('imgPrev').style.display = 'none'; document.getElementById('imgIn').value = ''; document.getElementById('logNotes').value = '';
+    btn.textContent = 'Save & Generate Next Workout'; saveSt(); render(); goTab('today'); toast('Workout Logged!');
   }
+  if (st.apiKey) { fetchAI(entry).then(function(res){ st.nextWorkout = res; done(); }).catch(function(){ st.nextWorkout = ruleNext(entry); done(); }); }
+  else { st.nextWorkout = ruleNext(entry); done(); }
+}
 
-  function showToast(msg) {
-    var t = document.getElementById('toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.style.display = 'block';
-    setTimeout(function() { t.style.display = 'none'; }, 2400);
-  }
+function saveCfg() {
+  st.apiKey = document.getElementById('apiIn').value.trim();
+  st.ftp = parseInt(document.getElementById('ftpIn').value, 10) || 175;
+  st.targetWeight = parseFloat(document.getElementById('twtIn').value) || 94.0;
+  saveSt(); render(); toast('Settings Saved!');
+}
+function resetAll() { if (confirm('Reset all data?')) { try { window.localStorage.removeItem('hyrox_v6'); } catch(e){} st = JSON.parse(JSON.stringify(DEF_STATE)); saveSt(); render(); toast('Reset Complete'); } }
 
-  function goTab(tab) {
-    var views = document.querySelectorAll('.view');
-    for (var i = 0; i < views.length; i++) {
-      views[i].classList.remove('active');
-    }
-    var btns = document.querySelectorAll('.nav-btn');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.remove('active');
-    }
-    var targetView = document.getElementById('view-' + tab);
-    var targetBtn = document.getElementById('nav-' + tab);
-    if (targetView) targetView.classList.add('active');
-    if (targetBtn) targetBtn.classList.add('active');
-    window.scrollTo(0, 0);
-  }
+function exportBackup() {
+  var blob = new Blob([JSON.stringify(st, null, 2)], { type: 'application/json' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'hyrox_coach_backup.json'; a.click();
+  toast('Backup Downloaded');
+}
+function importBackup(e) {
+  var f = e.target.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(ev) {
+    try { var p = JSON.parse(ev.target.result); if (p && p.nextWorkout) { st = p; saveSt(); render(); toast('Backup Restored!'); } } catch(err) { alert('Invalid backup file'); }
+  };
+  rd.readAsText(f);
+}
 
-  function updateRangeLabels() {
-    var h = parseInt(document.getElementById('logHamstring').value, 10);
-    var r = parseInt(document.getElementById('logRpe').value, 10);
-    var hEl = document.getElementById('hamstringVal');
-    hEl.textContent = h + '/10';
-    hEl.style.color = h <= 2 ? 'var(--green)' : (h <= 4 ? 'var(--amber)' : 'var(--red)');
-    document.getElementById('rpeVal').textContent = r + '/10';
-  }
+function shareStr(txt) {
+  if (navigator.share) navigator.share({ title: 'HYROX Prep', text: txt }).catch(function(){});
+  else if (navigator.clipboard) { navigator.clipboard.writeText(txt); toast('Copied!'); }
+  else alert(txt);
+}
+function shareNext() {
+  var nw = st.nextWorkout;
+  shareStr(['HYROX Prep (' + daysLeft() + 'd to 25 Mar 2027)', 'Readiness: ' + document.getElementById('rPct').textContent + ' | Wt: ' + st.currentWeight + 'kg | Ham: ' + st.lastHamstring + '/10', '', 'Next: ' + nw.title].concat(nw.steps.map(function(s){ return '- ' + s; })).join(NL));
+}
+function shareReport() {
+  var rec = st.logs.slice(-5).map(function(l){ return '- ' + l.date + ': ' + l.type + ' (' + l.duration + 'm) | Ham ' + l.hamstring + '/10 | ' + l.weight + 'kg'; });
+  shareStr(['HYROX Report (' + daysLeft() + 'd left)', 'Readiness: ' + document.getElementById('rPct').textContent + ' | Weight: ' + st.currentWeight + 'kg', 'Logged: ' + st.logs.length + ' sessions', ''].concat(rec.length ? rec : ['No logs yet']).join(NL));
+}
 
-  function handleImageUpload(e) {
-    var file = e.target.files[0];
-    if (!file) return;
-    uploadedMime = file.type || 'image/jpeg';
-    var reader = new FileReader();
-    reader.onload = function(evt) {
-      var dataUrl = evt.target.result;
-      uploadedBase64 = dataUrl.split(',')[1];
-      var img = document.getElementById('imgPreview');
-      img.src = dataUrl;
-      img.style.display = 'block';
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function getDaysToRace() {
-    var now = new Date();
-    var diff = Math.ceil((RACE_DATE - now) / (1000 * 60 * 60 * 24));
-    return Math.max(0, diff);
-  }
-
-  function computeReadiness() {
-    var runCount = appState.logs.filter(function(l) {
-      var t = l.type.toLowerCase();
-      return t.indexOf('run') !== -1 || t.indexOf('circuit') !== -1;
-    }).length;
-    var stationCount = appState.logs.filter(function(l) {
-      var t = l.type.toLowerCase();
-      return t.indexOf('tacx') !== -1 || t.indexOf('circuit') !== -1 || t.indexOf('strength') !== -1;
-    }).length;
-
-    var runScore = Math.min(100, Math.round(18 + runCount * 3.5));
-    var stationScore = Math.min(100, Math.round(15 + stationCount * 3.8));
-    var hamScore = Math.max(20, 100 - (appState.lastHamstring * 12));
-
-    var totalToLose = Math.max(1, START_WEIGHT - appState.targetWeight);
-    var lostSoFar = Math.max(0, START_WEIGHT - appState.currentWeight);
-    var weightScore = Math.min(100, Math.round(25 + (lostSoFar / totalToLose) * 75));
-
-    var overall = Math.round((runScore * 0.35) + (stationScore * 0.30) + (hamScore * 0.20) + (weightScore * 0.15));
-
-    document.getElementById('readinessPct').textContent = overall + '%';
-    document.getElementById('readinessRing').style.setProperty('--pct', overall);
-    document.getElementById('pRun').textContent = runScore + '%';
-    document.getElementById('pStation').textContent = stationScore + '%';
-    document.getElementById('pHamstring').textContent = hamScore + '%';
-    document.getElementById('pHamstring').style.color = appState.lastHamstring <= 2 ? 'var(--green)' : (appState.lastHamstring <= 4 ? 'var(--amber)' : 'var(--red)');
-    document.getElementById('pWeight').textContent = Number(appState.currentWeight).toFixed(1) + ' kg';
-
-    var banner = document.getElementById('hamstringBanner');
-    var bText = document.getElementById('hamstringBannerText');
-    banner.className = 'status-banner ' + (appState.lastHamstring <= 2 ? 'status-green' : (appState.lastHamstring <= 4 ? 'status-amber' : 'status-red'));
-    if (appState.lastHamstring <= 2) {
-      bText.textContent = 'Hamstring Green Light (' + appState.lastHamstring + '/10): Cleared for scheduled HYROX progression.';
-    } else if (appState.lastHamstring <= 4) {
-      bText.textContent = 'Hamstring Caution (' + appState.lastHamstring + '/10): Swapped impact running for zero-impact Tacx Zone 2 spin.';
-    } else {
-      bText.textContent = 'Hamstring Flare Alert (' + appState.lastHamstring + '/10): Rest & gentle mobility only until discomfort drops <=2/10.';
-    }
-  }
-
-  function renderUI() {
-    var statusEl = document.getElementById('jsStatus');
-    if (statusEl) {
-      statusEl.textContent = 'v5 • Active';
-      statusEl.style.color = '#22c55e';
-    }
-
-    var days = getDaysToRace();
-    document.getElementById('countdownBadge').textContent = days + ' Days to 25 Mar 2027';
-
-    var phase = 'Phase 1: Base & Tendon';
-    if (days <= 11) phase = 'Phase 4: Peak & Taper';
-    else if (days <= 39) phase = 'Phase 3: Race Specificity';
-    else if (days <= 67) phase = 'Phase 2: FTP & Volume';
-    document.getElementById('phaseLabel').textContent = phase;
-
-    computeReadiness();
-
-    var nw = appState.nextWorkout;
-    document.getElementById('workoutSourceTag').textContent = nw.source;
-    document.getElementById('nextTitle').textContent = nw.title;
-    document.getElementById('nextSport').textContent = nw.sport;
-    document.getElementById('nextDur').textContent = nw.duration;
-    document.getElementById('nextKcal').textContent = nw.kcal;
-
-    var ul = document.getElementById('nextSteps');
-    ul.innerHTML = '';
-    for (var i = 0; i < nw.steps.length; i++) {
-      var li = document.createElement('li');
-      li.textContent = nw.steps[i];
-      ul.appendChild(li);
-    }
-
-    document.getElementById('apiKeyInput').value = appState.apiKey || '';
-    document.getElementById('ftpInput').value = appState.ftp || 175;
-    document.getElementById('targetWeightInput').value = appState.targetWeight || 94.0;
-    document.getElementById('logWeight').value = Number(appState.currentWeight).toFixed(1);
-
-    var hList = document.getElementById('historyList');
-    document.getElementById('totalSessionsCount').textContent = appState.logs.length + ' Logged';
-    if (appState.logs.length === 0) {
-      hList.innerHTML = '<div style="color:var(--muted); font-size:13px; padding:10px 0;">No sessions logged yet. Tap "Log / Scan" below after your first workout.</div>';
-    } else {
-      var reversed = appState.logs.slice().reverse();
-      hList.innerHTML = reversed.map(function(item) {
-        var col = item.hamstring <= 2 ? 'var(--green)' : 'var(--amber)';
-        var noteHtml = item.notes ? '<div style="font-size:12px; color:#cbd5e1; margin-top:4px;">' + item.notes + '</div>' : '';
-        return '<div class="history-item">' +
-          '<div class="hist-top"><span>' + item.type + ' (' + item.duration + 'm)</span><span style="color:' + col + '">Ham: ' + item.hamstring + '/10</span></div>' +
-          '<div class="hist-sub">' + item.date + ' • RPE ' + item.rpe + '/10 • ' + item.weight + ' kg</div>' +
-          noteHtml +
-          '</div>';
-      }).join('');
-    }
-  }
-
-  function ruleBasedNextWorkout(lastLog) {
-    var z2Low = Math.round(appState.ftp * 0.65);
-    var z2High = Math.round(appState.ftp * 0.77);
-    var count = appState.logs.length;
-
-    if (lastLog.hamstring >= 5) {
-      return {
-        source: 'Adaptive Rehab Override',
-        title: 'Recovery Day: 30-Min Easy Walk & Pelvic Reset',
-        sport: 'Active Recovery',
-        duration: '30 mins',
-        kcal: 'Target: 1,950 kcal | 180g P',
-        steps: [
-          'Skip running, lunges, and heavy sled simulations today.',
-          '30 min flat, relaxed walk + 90/90 wall breathing with gentle pelvic tuck.',
-          'Optional: 15 min EMS Recovery Mode (1-10 Hz) on mid-hamstring belly with legs elevated.'
-        ]
-      };
-    }
-
-    if (lastLog.hamstring >= 3) {
-      return {
-        source: 'Tendon Protection Swap',
-        title: 'Tacx Zone 2 Zero-Impact Spin (' + z2Low + '-' + z2High + 'W) + Upper Body',
-        sport: 'Tacx Bike + Upper',
-        duration: '45 mins',
-        kcal: 'Target: 1,950 kcal | 180g P',
-        steps: [
-          'Tacx Spin: 40-45 min steady Zone 2 at ' + z2Low + '-' + z2High + ' W. Keep cadence brisk at 85-95 RPM.',
-          'Upper Strength (3 sets): 12 Push-Ups/Floor Press + 10/arm 1-Arm DB Row (12 kg).',
-          'Banded Sled Pull (Hand-over-Hand): 3 x 35 sec in high quarter-squat stance.'
-        ]
-      };
-    }
-
-    var cycle = count % 5;
-    if (cycle === 1) {
-      return {
-        source: 'Adaptive Engine (Step 2)',
-        title: 'Tacx Zone 2 Spin (' + z2Low + '-' + z2High + 'W) + Upper Push/Pull',
-        sport: 'Tacx Bike + Strength',
-        duration: '50 mins',
-        kcal: 'Target: 1,950 kcal | 180g P',
-        steps: [
-          'Tacx Spin: 40 min steady Zone 2 at ' + z2Low + '-' + z2High + ' W (keep cadence 85-95 RPM).',
-          'Push-Ups or DB Floor Press: 3 x 10-12 reps.',
-          'Banded Sled Pull (Hand-over-Hand): 3 x 35 sec.',
-          '1-Arm Dumbbell Row: 3 x 10 reps/arm (12 kg DB).'
-        ]
-      };
-    } else if (cycle === 2) {
-      return {
-        source: 'Adaptive Engine (Step 3)',
-        title: 'HYROX Compromised Circuit (4 Rounds)',
-        sport: 'Run + HYROX Stations',
-        duration: '45 mins',
-        kcal: 'Target: 2,250 kcal | 185g P',
-        steps: [
-          'Repeat 4 Rounds (90 sec rest between rounds):',
-          '500 m Easy-Moderate Run (~7:45-8:15/km).',
-          '20 m Farmers Carry (2 x 20 kg DBs).',
-          '12 Parallel Wall Balls (10 kg ball to 90 deg box depth).',
-          '8 Burpee Step-Backs.'
-        ]
-      };
-    } else if (cycle === 3) {
-      var longMins = count < 10 ? '45 mins (7m jog / 1m walk x 5)' : '50-55 mins continuous easy run';
-      return {
-        source: 'Adaptive Engine (Step 4)',
-        title: 'Long Aerobic Run + Grip Finisher',
-        sport: 'Endurance Run + Grip',
-        duration: '55 mins',
-        kcal: 'Target: 2,250 kcal | 185g P',
-        steps: [
-          'Run: ' + longMins + ' at conversational Zone 2 pace (~8:00-8:30/km).',
-          'Grip Finisher: 3 x 45 sec Farmers Carry Static Hold (2 x 20 kg DBs, 45 sec rest).'
-        ]
-      };
-    } else if (cycle === 4) {
-      return {
-        source: 'Adaptive Engine (Step 5)',
-        title: 'Long Zone 2 Tacx Spin (' + z2Low + '-' + z2High + 'W) + Core',
-        sport: 'Tacx Bike + Core',
-        duration: '55 mins',
-        kcal: 'Target: 1,950 kcal | 180g P',
-        steps: [
-          'Tacx Spin: 50 min steady Zone 2 at ' + z2Low + '-' + z2High + ' W (85-95 RPM).',
-          'Core Stability (3 rounds): 10/side Dead Bugs + 30 sec/side Side Planks.'
-        ]
-      };
-    } else {
-      var runStep = count < 12
-        ? 'Run: 6 min walk warm-up -> 4 x (8 min easy jog @ 7:50-8:20/km + 1 min walk).'
-        : 'Run: 10 min warm-up -> 4 x 800 m @ 7:15-7:40/km (90 sec walk rest) -> 5 min cool-down.';
-      return {
-        source: 'Adaptive Engine (Progressed)',
-        title: 'Progressed Run + Lower-Body Strength',
-        sport: 'Run + Strength',
-        duration: '55 mins',
-        kcal: 'Target: 2,250 kcal | 185g P',
-        steps: [
-          runStep,
-          'Goblet Box Squats or Split Squats: 3 x 10 reps (12 kg DBs).',
-          'Reverse Lunges: 3 x 8 reps/leg (add 8 kg KB if hamstring 0-1/10).',
-          'Banded Sled Push March: 3 x 40 sec.'
-        ]
-      };
-    }
-  }
-
-  function fetchGeminiWorkout(lastLog) {
-    var prompt = 'You are an expert HYROX & rehab coach for a 49yo male (180cm, current weight ' + appState.currentWeight + 'kg, goal weight ' + appState.targetWeight + 'kg) preparing for HYROX on 25 March 2027 (' + getDaysToRace() + ' days left). ' +
-      'Equipment: 2x20kg DBs, 2x12kg DBs, 8kg KB, 10kg wall ball, resistance bands, jump box, treadmill, Tacx trainer (current FTP ' + appState.ftp + 'W). ' +
-      'Injury history: Recovering high hamstring/deep gluteal strain. Rule: If hamstring >= 3/10, swap impact running/deep lunges for Zone 2 Tacx spinning (85-95 RPM) and upright/parallel modifications. ' +
-      'Calorie cycle: 2,250 kcal (185g P) on run/circuit days; 1,950 kcal (180g P) on bike/rest days. ' +
-      'Just completed workout: ' + lastLog.type + ', ' + lastLog.duration + ' mins, Hamstring ' + lastLog.hamstring + '/10, RPE ' + lastLog.rpe + '/10, Notes: "' + lastLog.notes + '". ' +
-      (uploadedBase64 ? 'Analyze the attached Garmin/Strava screenshot for exact pace, HR, or power metrics and incorporate them. ' : '') +
-      'Return ONLY valid JSON (no markdown fences) with keys: {"title":"string","sport":"string","duration":"string","kcal":"string","steps":["step 1","step 2","step 3","step 4"]}';
-
-    var parts = [{ text: prompt }];
-    if (uploadedBase64) {
-      parts.push({ inline_data: { mime_type: uploadedMime, data: uploadedBase64 } });
-    }
-
-    return fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(appState.apiKey), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: parts }] })
-    }).then(function(res) {
-      if (!res.ok) throw new Error('API Error');
-      return res.json();
-    }).then(function(data) {
-      var rawText = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
-      var parsed = JSON.parse(rawText);
-      parsed.source = uploadedBase64 ? 'Gemini Vision AI' : 'Gemini AI Coach';
-      return parsed;
-    });
-  }
-
-  function submitWorkoutLog() {
-    var btn = document.getElementById('saveLogBtn');
-    var logEntry = {
-      date: new Date().toLocaleDateString('en-ZA', { day: '2-digit', month: 'short', year: 'numeric' }),
-      type: document.getElementById('logType').value,
-      duration: parseInt(document.getElementById('logDuration').value, 10) || 30,
-      weight: parseFloat(document.getElementById('logWeight').value) || appState.currentWeight,
-      hamstring: parseInt(document.getElementById('logHamstring').value, 10),
-      rpe: parseInt(document.getElementById('logRpe').value, 10),
-      notes: document.getElementById('logNotes').value.trim()
-    };
-
-    appState.logs.push(logEntry);
-    appState.currentWeight = logEntry.weight;
-    appState.lastHamstring = logEntry.hamstring;
-
-    btn.textContent = appState.apiKey ? 'Analyzing with Gemini AI...' : 'Updating Plan...';
-
-    function finalize() {
-      uploadedBase64 = null;
-      document.getElementById('imgPreview').style.display = 'none';
-      document.getElementById('screenshotInput').value = '';
-      document.getElementById('logNotes').value = '';
-      btn.textContent = 'Save & Generate Next Workout';
-      saveState();
-      renderUI();
-      goTab('today');
-      showToast('Workout Logged & Next Session Ready!');
-    }
-
-    if (appState.apiKey) {
-      fetchGeminiWorkout(logEntry).then(function(res) {
-        appState.nextWorkout = res;
-        finalize();
-      }).catch(function() {
-        appState.nextWorkout = ruleBasedNextWorkout(logEntry);
-        finalize();
-      });
-    } else {
-      appState.nextWorkout = ruleBasedNextWorkout(logEntry);
-      finalize();
-    }
-  }
-
-  function saveSettings() {
-    appState.apiKey = document.getElementById('apiKeyInput').value.trim();
-    appState.ftp = parseInt(document.getElementById('ftpInput').value, 10) || 175;
-    appState.targetWeight = parseFloat(document.getElementById('targetWeightInput').value) || 94.0;
-    saveState();
-    renderUI();
-    showToast('Settings Saved!');
-  }
-
-  function resetAllData() {
-    if (confirm('Reset all logged workouts and settings?')) {
-      try { window.localStorage.removeItem('hyrox_coach_v5'); } catch (e) {}
-      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState();
-      renderUI();
-      showToast('Data Reset');
-    }
-  }
-
-  function shareText(text) {
-    if (navigator.share) {
-      navigator.share({ title: 'HYROX Prep Update', text: text }).catch(function() {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text);
-      showToast('Copied to Clipboard!');
-    } else {
-      alert(text);
-    }
-  }
-
-  function shareNextWorkout() {
-    var nw = appState.nextWorkout;
-    var lines = [
-      'HYROX Prep (' + getDaysToRace() + ' days to 25 Mar 2027)',
-      'Readiness: ' + document.getElementById('readinessPct').textContent + ' | Weight: ' + appState.currentWeight + 'kg | Hamstring: ' + appState.lastHamstring + '/10',
-      '',
-      'Next Session: ' + nw.title
-    ];
-    for (var i = 0; i < nw.steps.length; i++) {
-      lines.push('- ' + nw.steps[i]);
-    }
-    shareText(lines.join(NL));
-  }
-
-  function shareFullReport() {
-    var recent = appState.logs.slice(-5).map(function(l) {
-      return '- ' + l.date + ': ' + l.type + ' (' + l.duration + 'm) | Ham ' + l.hamstring + '/10 | RPE ' + l.rpe + '/10 | ' + l.weight + 'kg' + (l.notes ? ' (' + l.notes + ')' : '');
-    });
-    var lines = [
-      'HYROX Readiness Report (' + getDaysToRace() + ' days out)',
-      'Overall Readiness: ' + document.getElementById('readinessPct').textContent,
-      'Current Weight: ' + appState.currentWeight + ' kg (Goal: ' + appState.targetWeight + ' kg)',
-      'Sessions Completed: ' + appState.logs.length,
-      '',
-      'Recent Logs:'
-    ].concat(recent.length ? recent : ['None yet']);
-    shareText(lines.join(NL));
-  }
-
-  renderUI();
+render();
 </script>
 </body>
 </html>
